@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>04 · Monoalphabetic Substitution Cipher</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+/* -- warm paper base --------------------------------------------------- */
+body {font-family:Georgia,'Times New Roman',serif; background:#F7F4EC; color:#171717; margin:0; padding:20px; line-height:1.6;}
+h1, h2, h3 {font-weight:700; color:#171717; margin:1.5em 0 0.5em 0;}
+h1 {font-size:2.5rem;} h2 {font-size:1.8rem;} h3 {font-size:1.3rem;}
+a {color:#C8452D; text-decoration:underline;} a:hover {color:#B63A25;}
+/* -- vermilion accent ---------------------------------------------------- */
+.vermilion {color:#C8452D;}
+.vermilion-bg {background-color:#C8452D; color:#fff;}
+/* -- teal accent --------------------------------------------------------- */
+.teal {color:#0F6B66;}
+.teal-bg {background-color:#0F6B66; color:#fff;}
+/* -- code panels --------------------------------------------------------- */
+code {background:#14181D; color:#F7F4EC; padding:2px 4px; border-radius:3px; font-family:Consolas,'Courier New',monospace;}
+pre {background:#14181D; color:#F7F4EC; padding:1em; border-radius:3px; overflow:auto; font-family:Consolas,'Courier New',monospace;}
+/* -- callout styles ------------------------------------------------------- */
+.callout {border-left:4px solid #0F6B66; background:#F7F4EC; padding:1em 1em 1em 1.5em; margin:1em 0;}
+.callout .teal {color:#0F6B66;}
+
+/* -- three‑card grid ----------------------------------------------------- */
+.grid3 {display:grid; grid-template-columns:1fr 1fr 1fr; gap:1em; margin:1em 0;}
+.grid3 > div {background:#F7F4EC; border:1px solid #D8D1C4; padding:0.8em; border-radius:4px;}
+
+/* -- table basics -------------------------------------------------------- */
+table {border-collapse:collapse; width:100%; margin:1em 0;}
+th, td {border:1px solid #D8D1C4; padding:0.5em 0.75em; text-align:left;}
+th {background:#171717; color:#F7F4EC;}
+
+/* -- embedded iframes (cipher / atlas) ----------------------------------- */
+.embed-iframe {width:100%; aspect-ratio:16/9; border:none; margin:1em 0;}
+</style>
+</head>
+<body>
+<h1>04 · Monoalphabetic Substitution Cipher</h1>
+<p class="vermilion"><em>Experiment 04 · Part I · Cryptographic Algorithms</em> Monoalphabetic Substitution Cipher</p>
+<div class="callout"><strong>Evidence status · Genuine</strong><br>Genuine execution; keyword alphabet and round-trip verified.</div>
+<p>Implement a keyword-based monoalphabetic substitution cipher with encryption and decryption.</p>
+<p>Write a program that builds a cipher alphabet from a keyword, maps each plaintext letter to its ciphertext letter, preserves case and non-alphabetic characters, and decrypts the ciphertext using the inverse mapping.</p>
+<p>A monoalphabetic substitution replaces each plaintext letter with a fixed ciphertext letter for the entire message. A keyword can define the cipher alphabet: write the keyword without duplicates, then append the unused letters of the alphabet. The key space is large (26!), but the cipher preserves the statistical fingerprint of the plaintext language.</p>
+<!-- unknown block type: list -->
+<table>
+<tr><th>Parameter</th><th>Value</th></tr>
+<tr><td>cells</td></tr>
+<tr><td>cells</td></tr>
+</table>
+<table>
+<tr><th>Field</th><th>Record</th></tr>
+<tr><td>cells</td></tr>
+<tr><td>cells</td></tr>
+<tr><td>cells</td></tr>
+<tr><td>cells</td></tr>
+<tr><td>cells</td></tr>
+<tr><td>cells</td></tr>
+</table>
+<p>The keyword produces a unique 26-letter cipher alphabet. Encryption preserves word lengths and punctuation, and decryption recovers the original plaintext exactly.</p>
+<p>Although the key space is huge, monoalphabetic substitution is broken by frequency analysis, pattern matching and word-boundary clues. It illustrates why modern ciphers need diffusion and confusion across the whole message.</p>
+<p>The keyword-based monoalphabetic substitution cipher was implemented and verified. The experiment demonstrates both the simplicity of the mapping and its statistical weakness.</p>
+<!-- unknown block type: list -->
+<!-- unknown block type: list -->
+<a href="03 · Caesar" class="vermilion">← 03 · Caesar</a> <a href="05 · DES" class="vermilion">05 · DES →</a>
+</body></html>

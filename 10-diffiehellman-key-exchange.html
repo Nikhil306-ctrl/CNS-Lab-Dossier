@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>10 · Diffie–Hellman Key Exchange</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+/* -- warm paper base --------------------------------------------------- */
+body {font-family:Georgia,'Times New Roman',serif; background:#F7F4EC; color:#171717; margin:0; padding:20px; line-height:1.6;}
+h1, h2, h3 {font-weight:700; color:#171717; margin:1.5em 0 0.5em 0;}
+h1 {font-size:2.5rem;} h2 {font-size:1.8rem;} h3 {font-size:1.3rem;}
+a {color:#C8452D; text-decoration:underline;} a:hover {color:#B63A25;}
+/* -- vermilion accent ---------------------------------------------------- */
+.vermilion {color:#C8452D;}
+.vermilion-bg {background-color:#C8452D; color:#fff;}
+/* -- teal accent --------------------------------------------------------- */
+.teal {color:#0F6B66;}
+.teal-bg {background-color:#0F6B66; color:#fff;}
+/* -- code panels --------------------------------------------------------- */
+code {background:#14181D; color:#F7F4EC; padding:2px 4px; border-radius:3px; font-family:Consolas,'Courier New',monospace;}
+pre {background:#14181D; color:#F7F4EC; padding:1em; border-radius:3px; overflow:auto; font-family:Consolas,'Courier New',monospace;}
+/* -- callout styles ------------------------------------------------------- */
+.callout {border-left:4px solid #0F6B66; background:#F7F4EC; padding:1em 1em 1em 1.5em; margin:1em 0;}
+.callout .teal {color:#0F6B66;}
+
+/* -- three‑card grid ----------------------------------------------------- */
+.grid3 {display:grid; grid-template-columns:1fr 1fr 1fr; gap:1em; margin:1em 0;}
+.grid3 > div {background:#F7F4EC; border:1px solid #D8D1C4; padding:0.8em; border-radius:4px;}
+
+/* -- table basics -------------------------------------------------------- */
+table {border-collapse:collapse; width:100%; margin:1em 0;}
+th, td {border:1px solid #D8D1C4; padding:0.5em 0.75em; text-align:left;}
+th {background:#171717; color:#F7F4EC;}
+
+/* -- embedded iframes (cipher / atlas) ----------------------------------- */
+.embed-iframe {width:100%; aspect-ratio:16/9; border:none; margin:1em 0;}
+</style>
+</head>
+<body>
+<h1>10 · Diffie–Hellman Key Exchange</h1>
+<p class="vermilion"><em>Experiment 10 · Part I · Cryptographic Algorithms</em> Diffie–Hellman Key Exchange</p>
+<div class="callout"><strong>Evidence status · Genuine</strong><br>Genuine execution; public values 13/10 and shared secret 22 verified.</div>
+<p>Implement the Diffie–Hellman key exchange and verify that both parties derive the same shared secret.</p>
+<p>Write a program that uses public parameters p and g, generates private values for Alice and Bob, computes their public values, and derives the shared secret from both sides to confirm agreement.</p>
+<p>Diffie–Hellman allows two parties to agree on a shared secret over a public channel. With public prime p and generator g, Alice chooses private a and sends A = g^a mod p; Bob chooses private b and sends B = g^b mod p. Both compute s = B^a = A^b mod p. Security relies on the discrete logarithm problem; unauthenticated DH is vulnerable to man-in-the-middle attacks.</p>
+<!-- unknown block type: list -->
+<table>
+<tr><th>Parameter</th><th>Value</th></tr>
+<tr><td>cells</td></tr>
+<tr><td>cells</td></tr>
+<tr><td>cells</td></tr>
+<tr><td>cells</td></tr>
+</table>
+<table>
+<tr><th>Field</th><th>Record</th></tr>
+<tr><td>cells</td></tr>
+<tr><td>cells</td></tr>
+<tr><td>cells</td></tr>
+<tr><td>cells</td></tr>
+<tr><td>cells</td></tr>
+<tr><td>cells</td></tr>
+</table>
+<p>Alice&#x27;s public value is 13 and Bob&#x27;s is 10. Both sides compute the shared secret 22, confirming the exchange. The small parameters are for demonstration only.</p>
+<p>Unauthenticated Diffie–Hellman is vulnerable to an active man-in-the-middle attacker who substitutes public values. Real protocols authenticate the exchange (for example, TLS with certificates) and use large safe primes or elliptic-curve groups. The private values must be random and secret.</p>
+<p>Diffie–Hellman was implemented and verified: both parties derived the same shared secret from their private values and the other party&#x27;s public value.</p>
+<!-- unknown block type: list -->
+<!-- unknown block type: list -->
+<a href="09 · SHA-256" class="vermilion">← 09 · SHA-256</a> <a href="11 · TLS Handshake" class="vermilion">11 · TLS Handshake →</a>
+</body></html>

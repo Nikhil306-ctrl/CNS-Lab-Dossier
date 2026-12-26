@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>08 · RC4 Stream Cipher</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+/* -- warm paper base --------------------------------------------------- */
+body {font-family:Georgia,'Times New Roman',serif; background:#F7F4EC; color:#171717; margin:0; padding:20px; line-height:1.6;}
+h1, h2, h3 {font-weight:700; color:#171717; margin:1.5em 0 0.5em 0;}
+h1 {font-size:2.5rem;} h2 {font-size:1.8rem;} h3 {font-size:1.3rem;}
+a {color:#C8452D; text-decoration:underline;} a:hover {color:#B63A25;}
+/* -- vermilion accent ---------------------------------------------------- */
+.vermilion {color:#C8452D;}
+.vermilion-bg {background-color:#C8452D; color:#fff;}
+/* -- teal accent --------------------------------------------------------- */
+.teal {color:#0F6B66;}
+.teal-bg {background-color:#0F6B66; color:#fff;}
+/* -- code panels --------------------------------------------------------- */
+code {background:#14181D; color:#F7F4EC; padding:2px 4px; border-radius:3px; font-family:Consolas,'Courier New',monospace;}
+pre {background:#14181D; color:#F7F4EC; padding:1em; border-radius:3px; overflow:auto; font-family:Consolas,'Courier New',monospace;}
+/* -- callout styles ------------------------------------------------------- */
+.callout {border-left:4px solid #0F6B66; background:#F7F4EC; padding:1em 1em 1em 1.5em; margin:1em 0;}
+.callout .teal {color:#0F6B66;}
+
+/* -- three‑card grid ----------------------------------------------------- */
+.grid3 {display:grid; grid-template-columns:1fr 1fr 1fr; gap:1em; margin:1em 0;}
+.grid3 > div {background:#F7F4EC; border:1px solid #D8D1C4; padding:0.8em; border-radius:4px;}
+
+/* -- table basics -------------------------------------------------------- */
+table {border-collapse:collapse; width:100%; margin:1em 0;}
+th, td {border:1px solid #D8D1C4; padding:0.5em 0.75em; text-align:left;}
+th {background:#171717; color:#F7F4EC;}
+
+/* -- embedded iframes (cipher / atlas) ----------------------------------- */
+.embed-iframe {width:100%; aspect-ratio:16/9; border:none; margin:1em 0;}
+</style>
+</head>
+<body>
+<h1>08 · RC4 Stream Cipher</h1>
+<p class="vermilion"><em>Experiment 08 · Part I · Cryptographic Algorithms</em> RC4 Stream Cipher</p>
+<div class="callout"><strong>Evidence status · Genuine</strong><br>Genuine execution; RC4 test vector BBF316E8D940AF0AD3 and custom round-trip verified.</div>
+<p>Implement the RC4 stream cipher (KSA and PRGA) and verify it against a standard test vector.</p>
+<p>Write a program that initialises a 256-byte state with the key scheduling algorithm (KSA), generates a keystream with the pseudo-random generation algorithm (PRGA), and encrypts/decrypts by XOR with the keystream.</p>
+<p>RC4 is a stream cipher. The KSA initialises the permutation S[0..255] using the key; the PRGA repeatedly updates S and outputs a keystream byte. Encryption and decryption are the same XOR operation with the keystream. RC4 is simple and fast but has known statistical biases and is prohibited in modern TLS.</p>
+<!-- unknown block type: list -->
+<table>
+<tr><th>Parameter</th><th>Value</th></tr>
+<tr><td>cells</td></tr>
+<tr><td>cells</td></tr>
+<tr><td>cells</td></tr>
+</table>
+<table>
+<tr><th>Field</th><th>Record</th></tr>
+<tr><td>cells</td></tr>
+<tr><td>cells</td></tr>
+<tr><td>cells</td></tr>
+<tr><td>cells</td></tr>
+<tr><td>cells</td></tr>
+<tr><td>cells</td></tr>
+</table>
+<p>For key &#x27;Key&#x27; and plaintext &#x27;Plaintext&#x27;, the ciphertext matches the known RC4 test vector BBF316E8D940AF0AD3. The custom message encrypts and decrypts correctly, confirming the KSA/PRGA implementation.</p>
+<p>RC4 has known keystream biases (including the Fluhrer–Mantin–Shamir attack) and is prohibited in TLS by RFC 7465. It should not be used for new systems. AES-GCM or ChaCha20-Poly1305 provide authenticated encryption and are the modern choices.</p>
+<p>RC4 was implemented from the KSA/PRGA specification and verified against a standard test vector. Encryption and decryption were demonstrated on a custom message.</p>
+<!-- unknown block type: list -->
+<!-- unknown block type: list -->
+<a href="07 · RSA" class="vermilion">← 07 · RSA</a> <a href="09 · SHA-256" class="vermilion">09 · SHA-256 →</a>
+</body></html>

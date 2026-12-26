@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>12 · PKI Certificate Generation and Chain of Trust Verification</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+/* -- warm paper base --------------------------------------------------- */
+body {font-family:Georgia,'Times New Roman',serif; background:#F7F4EC; color:#171717; margin:0; padding:20px; line-height:1.6;}
+h1, h2, h3 {font-weight:700; color:#171717; margin:1.5em 0 0.5em 0;}
+h1 {font-size:2.5rem;} h2 {font-size:1.8rem;} h3 {font-size:1.3rem;}
+a {color:#C8452D; text-decoration:underline;} a:hover {color:#B63A25;}
+/* -- vermilion accent ---------------------------------------------------- */
+.vermilion {color:#C8452D;}
+.vermilion-bg {background-color:#C8452D; color:#fff;}
+/* -- teal accent --------------------------------------------------------- */
+.teal {color:#0F6B66;}
+.teal-bg {background-color:#0F6B66; color:#fff;}
+/* -- code panels --------------------------------------------------------- */
+code {background:#14181D; color:#F7F4EC; padding:2px 4px; border-radius:3px; font-family:Consolas,'Courier New',monospace;}
+pre {background:#14181D; color:#F7F4EC; padding:1em; border-radius:3px; overflow:auto; font-family:Consolas,'Courier New',monospace;}
+/* -- callout styles ------------------------------------------------------- */
+.callout {border-left:4px solid #0F6B66; background:#F7F4EC; padding:1em 1em 1em 1.5em; margin:1em 0;}
+.callout .teal {color:#0F6B66;}
+
+/* -- three‑card grid ----------------------------------------------------- */
+.grid3 {display:grid; grid-template-columns:1fr 1fr 1fr; gap:1em; margin:1em 0;}
+.grid3 > div {background:#F7F4EC; border:1px solid #D8D1C4; padding:0.8em; border-radius:4px;}
+
+/* -- table basics -------------------------------------------------------- */
+table {border-collapse:collapse; width:100%; margin:1em 0;}
+th, td {border:1px solid #D8D1C4; padding:0.5em 0.75em; text-align:left;}
+th {background:#171717; color:#F7F4EC;}
+
+/* -- embedded iframes (cipher / atlas) ----------------------------------- */
+.embed-iframe {width:100%; aspect-ratio:16/9; border:none; margin:1em 0;}
+</style>
+</head>
+<body>
+<h1>12 · PKI Certificate Generation and Chain of Trust Verification</h1>
+<p class="vermilion"><em>Experiment 12 · Part II · Network Security and Protocol Analysis</em> PKI Certificate Generation and Chain of Trust Verification</p>
+<div class="callout"><strong>Evidence status · Genuine</strong><br>Genuine OpenSSL execution; valid chain and hostname pass; missing intermediate, tampered leaf and wrong hostname rejected.</div>
+<p>Generate a three-tier X.509 public key infrastructure (Root CA → Intermediate CA → Leaf) and verify the chain of trust, including failure cases.</p>
+<p>Create a Root CA, an Intermediate CA signed by the Root, and a server certificate signed by the Intermediate with a subject alternative name. Verify the valid chain and demonstrate rejection when the intermediate is missing or the leaf is tampered.</p>
+<p>X.509 certificates bind a subject identity to a public key and are signed by a certificate authority. A chain of trust starts at a trusted root, passes through intermediate CAs (with basicConstraints CA:TRUE and path length constraints), and ends at a leaf certificate. Validation checks signatures, validity dates, key usage, extended key usage, subject alternative names and revocation status.</p>
+<img src="portfolio/assets/diagram-pki-chain.png" alt="Three-tier PKI chain of trust: Root CA to Intermediate CA to Leaf" style="max-width:100%; height:auto; margin:1em 0;">
+<p class="vermilion"><em>Three-tier chain used in Experiment 12: Root CA → Intermediate CA → Leaf.</em></p>
+<!-- unknown block type: list -->
+<table>
+<tr><th>Parameter</th><th>Value</th></tr>
+<tr><td>cells</td></tr>
+<tr><td>cells</td></tr>
+<tr><td>cells</td></tr>
+<tr><td>cells</td></tr>
+<tr><td>cells</td></tr>
+<tr><td>cells</td></tr>
+<tr><td>cells</td></tr>
+</table>
+<table>
+<tr><th>Field</th><th>Record</th></tr>
+<tr><td>cells</td></tr>
+<tr><td>cells</td></tr>
+<tr><td>cells</td></tr>
+<tr><td>cells</td></tr>
+<tr><td>cells</td></tr>
+<tr><td>cells</td></tr>
+</table>
+<p>The Root is self-signed; the Intermediate is signed by the Root with CA:TRUE and pathlen:0; the Leaf is signed by the Intermediate with serverAuth and SAN. The full chain verifies successfully. Verification without the intermediate fails with an unable-to-get-local-issuer error, and a tampered leaf fails signature verification.</p>
+<p>The root private key is the trust anchor and must be protected offline. Intermediate CAs should have path-length constraints and narrowly scoped key usage. Leaf certificates should be short-lived and include only required SANs. Revocation (CRL/OCSP) and certificate transparency are important in production.</p>
+<p>A three-tier PKI was generated and verified with OpenSSL. The valid chain succeeds, while missing-intermediate and tampered-leaf cases are rejected as expected.</p>
+<!-- unknown block type: list -->
+<!-- unknown block type: list -->
+<a href="11 · TLS Handshake" class="vermilion">← 11 · TLS Handshake</a> <a href="13 · Firewall" class="vermilion">13 · Firewall →</a>
+</body></html>

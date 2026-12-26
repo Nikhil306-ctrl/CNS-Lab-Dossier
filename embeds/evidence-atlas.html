@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CNS Lab Dossier — Evidence Atlas</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#F7F4EC;color:#171717}
+body{font-family:Georgia,'Times New Roman',serif;font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.ea{max-width:1060px;margin:0 auto;padding:20px 18px 14px;background:#F7F4EC}
+.ea-head{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;border-bottom:1px solid #D8D1C4;padding-bottom:12px}
+.eyebrow{font-family:'Segoe UI',Arial,sans-serif;font-size:10px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:#9E3320;margin:0 0 5px}
+h2{font-family:Georgia,'Times New Roman',serif;font-size:30px;line-height:1.08;font-weight:400;margin:0 0 7px;letter-spacing:-.01em}
+.lede{margin:0;color:#3D3A35;font-size:13.5px;max-width:690px}
+.gate{flex:0 0 auto;display:flex;gap:9px;align-items:center;background:#0F6B66;color:#fff;padding:9px 12px;border-radius:5px;min-width:160px}
+.gate .dot{width:8px;height:8px;border-radius:50%;background:#8FD3C7;flex:0 0 auto}
+.gate strong{display:block;font-family:'Segoe UI',Arial,sans-serif;font-size:17px;line-height:1.1;letter-spacing:.01em}
+.gate small{display:block;font-family:'Segoe UI',Arial,sans-serif;font-size:9.5px;line-height:1.3;opacity:.88}
+.controls{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:12px 0 9px}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chips button{font-family:'Segoe UI',Arial,sans-serif;font-size:11px;line-height:1;padding:6px 9px;border:1px solid #CFC7B9;background:rgba(255,255,255,.55);color:#3D3A35;border-radius:999px;cursor:pointer}
+.chips button:hover{border-color:#171717;color:#171717}
+.chips button.on{background:#171717;border-color:#171717;color:#fff}
+.chips button:focus-visible,input:focus-visible,.grid:focus-visible{outline:2px solid #C8452D;outline-offset:2px}
+#q{font-family:'Segoe UI',Arial,sans-serif;font-size:11.5px;padding:6px 9px;border:1px solid #CFC7B9;border-radius:4px;background:#fff;color:#171717;min-width:170px;flex:1 1 170px;max-width:280px}
+#q::placeholder{color:#8A857B}
+.legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:2px 0 8px}
+.lg{display:flex;gap:7px;align-items:flex-start;background:rgba(255,255,255,.52);border:1px solid #DED8CC;border-left:3px solid #999;padding:6px 8px;border-radius:3px;font-size:10.5px;line-height:1.35;color:#3D3A35}
+.lg b{font-family:'Segoe UI',Arial,sans-serif;font-size:10px;letter-spacing:.04em}
+.lg.genuine{border-left-color:#0F6B66}.lg.partial{border-left-color:#B07A16}.lg.illustrative{border-left-color:#9E3320}
+.meta-row{display:flex;flex-wrap:wrap;gap:3px 10px;align-items:baseline;justify-content:space-between;margin:0 0 6px}
+.meta{font-family:'Segoe UI',Arial,sans-serif;font-size:10.5px;color:#6E6A62;margin:0;letter-spacing:.02em}
+.scrollhint{font-family:'Segoe UI',Arial,sans-serif;font-size:10px;color:#8A857B;letter-spacing:.02em}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;max-height:510px;overflow:auto;padding:2px 6px 2px 2px;scrollbar-color:#C8452D #EFEAE0}
+.grid::-webkit-scrollbar{width:10px}
+.grid::-webkit-scrollbar-track{background:#EFEAE0;border-radius:5px}
+.grid::-webkit-scrollbar-thumb{background:#C8452D;border-radius:5px;border:2px solid #EFEAE0}
+.card{background:#fff;border:1px solid #D8D1C4;border-top:3px solid #999;border-radius:4px;padding:10px 11px 9px;min-width:0}
+.card.genuine{border-top-color:#0F6B66}.card.partial{border-top-color:#B07A16}.card.illustrative{border-top-color:#9E3320}
+.card-top{display:flex;gap:7px;align-items:baseline;justify-content:space-between}
+.no{font-family:Georgia,serif;font-size:19px;line-height:1;color:#9E3320;flex:0 0 auto;min-width:26px}
+.ttl{font-family:'Segoe UI',Arial,sans-serif;font-size:12.5px;font-weight:700;line-height:1.25;color:#171717;flex:1 1 auto;min-width:0}
+.badge{font-family:'Segoe UI',Arial,sans-serif;font-size:8.5px;font-weight:700;letter-spacing:.07em;padding:3px 5px;border-radius:2px;white-space:nowrap;flex:0 0 auto}
+.badge.genuine{background:#E3F0ED;color:#0B4F4B}.badge.partial{background:#F6EBD3;color:#7A5310}.badge.illustrative{background:#F6DFD9;color:#7C2818}
+.scope{font-size:12px;line-height:1.42;color:#3D3A35;margin:6px 0 5px}
+.gate-note{font-family:'Segoe UI',Arial,sans-serif;font-size:10px;line-height:1.35;color:#6E6A62;margin:0 0 5px}
+.gate-note b{font-weight:700;color:#0F6B66;letter-spacing:.03em}
+.card-foot{display:flex;flex-wrap:wrap;gap:2px 8px;justify-content:space-between;border-top:1px dotted #D8D1C4;padding-top:5px;font-family:Consolas,'Courier New',monospace;font-size:9.5px;color:#6E6A62}
+.empty{grid-column:1/-1;padding:22px 12px;text-align:center;border:1px dashed #CFC7B9;color:#6E6A62;font-size:13px;background:rgba(255,255,255,.4)}
+.foot{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:space-between;border-top:1px solid #D8D1C4;margin-top:10px;padding-top:8px;font-family:'Segoe UI',Arial,sans-serif;font-size:10px;color:#6E6A62;line-height:1.4}
+.foot b{color:#3D3A35}
+@media(max-width:760px){.ea{padding:16px 13px 12px}h2{font-size:25px}.ea-head{flex-direction:column;gap:10px}.gate{min-width:0}.legend{grid-template-columns:1fr}.grid{grid-template-columns:1fr;max-height:560px}.card-top{flex-wrap:wrap}.badge{margin-left:33px}}
+</style>
+</head>
+<body>
+<div class="ea" id="ea">
+  <header class="ea-head">
+    <div>
+      <p class="eyebrow">Evidence Atlas · 16 Experiments</p>
+      <h2>What was actually executed?</h2>
+      <p class="lede">Filter the dossier by part or evidence type. Every entry states what is genuine, what is partial, and what is illustrative.</p>
+    </div>
+    <div class="gate" role="status"><span class="dot" aria-hidden="true"></span><div><strong>16 / 16</strong><small>independent verification checks passed</small></div></div>
+  </header>
+  <div class="controls">
+    <div class="chips" role="group" aria-label="Filter by part">
+      <button type="button" data-part="all" class="on" aria-pressed="true">All parts</button>
+      <button type="button" data-part="1" aria-pressed="false">Part I · <span data-count="1"></span></button>
+      <button type="button" data-part="2" aria-pressed="false">Part II · <span data-count="2"></span></button>
+      <button type="button" data-part="3" aria-pressed="false">Part III · <span data-count="3"></span></button>
+    </div>
+    <div class="chips" role="group" aria-label="Filter by evidence type">
+      <button type="button" data-status="all" class="on" aria-pressed="true">All evidence</button>
+      <button type="button" data-status="genuine" aria-pressed="false">Genuine · <span data-count="genuine"></span></button>
+      <button type="button" data-status="partial" aria-pressed="false">Partial · <span data-count="partial"></span></button>
+      <button type="button" data-status="illustrative" aria-pressed="false">Illustrative · <span data-count="illustrative"></span></button>
+    </div>
+    <input id="q" type="search" placeholder="Search experiment or topic" aria-label="Search experiments" autocomplete="off">
+  </div>
+  <div class="legend" aria-label="Evidence legend">
+    <div class="lg genuine"><div><b>GENUINE</b><br>Locally executed real code or tool; transcript preserved.</div></div>
+    <div class="lg partial"><div><b>PARTIAL</b><br>Genuine portion plus an explicitly documented gap; illustrative material is separated.</div></div>
+    <div class="lg illustrative"><div><b>ILLUSTRATIVE</b><br>Explicitly labelled simulation or expectation; not output from the named tool.</div></div>
+  </div>
+  <div class="meta-row"><p class="meta" id="meta" aria-live="polite">Showing 16 of 16 experiments</p><span class="scrollhint">Scroll inside the list to see remaining cards</span></div>
+  <div class="grid" id="grid" tabindex="0" role="region" aria-label="Experiment evidence cards"></div>
+  <div class="foot"><span><b>Gate:</b> outputs/verification_report.txt · 16/16 checks passed</span><span><b>Full record:</b> CNS Lab Dossier journal, PDF</span></div>
+</div>
+<script>
+(function(){
+  var DATA = [{"n":"01","t":"Playfair Cipher","s":"Playfair","part":1,"status":"genuine","scope":"Keyword matrix, digraph preparation and round-trip tested on MONARCHY / INSTRUMENTS.","check":"Playfair vector GATLMZCLRQXA and round-trip PASS","file":"exp01_playfair.txt","page":"04–07"},{"n":"02","t":"Hill Cipher","s":"Hill","part":1,"status":"genuine","scope":"2×2 Hill key, modular inverse and encrypt/decrypt vector verified.","check":"Hill determinant/inverse and vector HIAT verified","file":"exp02_hill.txt","page":"08–11"},{"n":"03","t":"Caesar Cipher","s":"Caesar","part":1,"status":"genuine","scope":"Shift +7 round-trip and brute-force key recovery at k = 07.","check":"Caesar shift +7 and brute-force recovery at k=07 verified","file":"exp03_caesar.txt","page":"12–14"},{"n":"04","t":"Monoalphabetic Substitution Cipher","s":"Monoalphabetic","part":1,"status":"genuine","scope":"Mixed-alphabet substitution round-trip verified with the generated key sample.","check":"Monoalphabetic key alphabet and round-trip verified","file":"exp04_monoalphabetic.txt","page":"15–17"},{"n":"05","t":"DES (Data Encryption Standard)","s":"DES","part":1,"status":"genuine","scope":"FIPS DES test vector 85E813540F0AB405 and round-trip verified.","check":"DES FIPS vector 85E813540F0AB405 and round-trip PASS","file":"exp05_des.txt","page":"18–22"},{"n":"06","t":"AES (Advanced Encryption Standard)","s":"AES","part":1,"status":"genuine","scope":"NIST AES-128 vector, ECB/CBC round-trips and IV sensitivity verified.","check":"AES-128 NIST vector, ECB/CBC round-trips and IV sensitivity verified","file":"exp06_aes.txt","page":"23–26"},{"n":"07","t":"RSA Algorithm","s":"RSA","part":1,"status":"genuine","scope":"RSA encrypt/decrypt, signature issuance and tamper rejection verified.","check":"RSA encryption/decryption and signature positive/negative cases verified","file":"exp07_rsa.txt","page":"27–30"},{"n":"08","t":"RC4 Stream Cipher","s":"RC4","part":1,"status":"genuine","scope":"RC4 test vector BBF316E8D940AF0AD3 and custom round-trip verified.","check":"RC4 test vector BBF316E8D940AF0AD3 and custom round-trip verified","file":"exp08_rc4.txt","page":"31–34"},{"n":"09","t":"SHA / SHA-256","s":"SHA-256","part":1,"status":"genuine","scope":"NIST SHA-256 vector and 127/256-bit avalanche comparison verified.","check":"SHA-256 NIST vector and avalanche (127/256 bits) verified","file":"exp09_sha.txt","page":"35–37"},{"n":"10","t":"Diffie–Hellman Key Exchange","s":"Diffie–Hellman","part":1,"status":"genuine","scope":"Public values 13 / 10 and shared secret 22 verified.","check":"Diffie-Hellman public values 13/10 and shared secret 22 verified","file":"exp10_dh.txt","page":"38–40"},{"n":"11","t":"TLS Handshake Analysis Using Wireshark","s":"TLS Handshake","part":2,"status":"partial","scope":"Local TLS 1.3 loopback probe: 5/5 handshakes. Wireshark capture not performed; packet view is illustrative.","check":"Genuine TLS 1.3 loopback probe: 5/5 trials, 0 errors; Wireshark labelled not performed","file":"exp11_tls.txt, exp11_wireshark_illustrative_packets.txt","page":"42–47"},{"n":"12","t":"PKI Certificate Generation and Chain of Trust Verification","s":"PKI","part":2,"status":"genuine","scope":"OpenSSL three-tier chain; valid chain passes; missing intermediate, tampered leaf and wrong hostname fail.","check":"PKI hierarchy, valid chain, missing-intermediate, tampered-leaf and hostname tests verified","file":"exp12_pki.txt, exp12_pki_openssl_log.txt","page":"48–53"},{"n":"13","t":"Windows Firewall Configuration and Network Traffic Filtering","s":"Firewall","part":2,"status":"partial","scope":"Read-only profile/rule inventory is genuine; rule creation rejected without elevation; elevated output illustrative.","check":"Firewall read-only inventory and genuinely rejected non-elevated rule creation verified","file":"exp13_firewall_transcript.txt, exp13_firewall_illustrative_elevated.txt","page":"54–57"},{"n":"14","t":"Network Intrusion Detection Using Snort Rules","s":"Snort IDS","part":2,"status":"illustrative","scope":"Illustrative Python simulator only; Snort is not installed. No Snort alert was produced.","check":"Snort rule parsed; illustrative simulator labelled; matching/non-matching cases verified","file":"exp14_snort_illustrative.txt","page":"58–62"},{"n":"15","t":"JWT-Based Authentication","s":"JWT","part":3,"status":"genuine","scope":"Local HS256 issue/verify with synthetic subject and runtime key; four negative cases rejected.","check":"JWT synthetic subject, runtime key (never displayed), valid and 4 negative cases verified","file":"exp15_jwt.txt","page":"64–68"},{"n":"16","t":"OAuth 2.0 Authorization Code Flow with PKCE","s":"OAuth PKCE","part":3,"status":"genuine","scope":"Local PKCE protocol simulation; valid exchange passes; four negative cases rejected.","check":"OAuth PKCE local demonstration labelled; valid exchange and 4 negative cases verified","file":"exp16_oauth_pkce.txt","page":"69–73"}];
+  var state = { part: "all", status: "all", q: "" };
+  var grid = document.getElementById("grid");
+  var meta = document.getElementById("meta");
+  var labels = { genuine: "GENUINE", partial: "PARTIAL", illustrative: "ILLUSTRATIVE" };
+
+  function el(tag, cls, text) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text !== undefined && text !== null) node.textContent = text;
+    return node;
+  }
+
+  function countBy(key) {
+    var counts = {};
+    DATA.forEach(function(item) {
+      var k = item[key];
+      counts[k] = (counts[k] || 0) + 1;
+    });
+    return counts;
+  }
+
+  var partCounts = countBy("part");
+  partCounts.all = DATA.length;
+  var statusCounts = countBy("status");
+  statusCounts.all = DATA.length;
+  document.querySelectorAll("[data-count]").forEach(function(span) {
+    var key = span.getAttribute("data-count");
+    var value = Object.prototype.hasOwnProperty.call(partCounts, key) ? partCounts[key] : statusCounts[key];
+    span.textContent = value;
+  });
+
+  function matches(item) {
+    if (state.part !== "all" && String(item.part) !== state.part) return false;
+    if (state.status !== "all" && item.status !== state.status) return false;
+    if (state.q) {
+      var haystack = [item.t, item.s, item.scope, item.check, item.file].join(" ").toLowerCase();
+      if (haystack.indexOf(state.q) === -1) return false;
+    }
+    return true;
+  }
+
+  function card(item) {
+    var article = el("article", "card " + item.status);
+    var top = el("div", "card-top");
+    top.appendChild(el("span", "no", item.n));
+    top.appendChild(el("h3", "ttl", item.t));
+    top.appendChild(el("span", "badge " + item.status, labels[item.status]));
+    article.appendChild(top);
+    article.appendChild(el("p", "scope", item.scope));
+    var gate = el("p", "gate-note");
+    gate.appendChild(el("b", "", "VERIFIED "));
+    gate.appendChild(document.createTextNode("· " + item.check));
+    article.appendChild(gate);
+    var foot = el("div", "card-foot");
+    foot.appendChild(el("span", "", "Journal p. " + item.page));
+    foot.appendChild(el("span", "", item.file));
+    article.appendChild(foot);
+    return article;
+  }
+
+  function render() {
+    grid.textContent = "";
+    var rows = DATA.filter(matches);
+    rows.forEach(function(item) { grid.appendChild(card(item)); });
+    if (!rows.length) {
+      grid.appendChild(el("div", "empty", "No experiments match these filters. Try clearing the search or choosing All."));
+    }
+    meta.textContent = "Showing " + rows.length + " of " + DATA.length + " experiments";
+  }
+
+  document.querySelectorAll("[data-part]").forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      state.part = btn.getAttribute("data-part");
+      document.querySelectorAll("[data-part]").forEach(function(b) {
+        var on = b === btn;
+        b.classList.toggle("on", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      render();
+    });
+  });
+
+  document.querySelectorAll("[data-status]").forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      state.status = btn.getAttribute("data-status");
+      document.querySelectorAll("[data-status]").forEach(function(b) {
+        var on = b === btn;
+        b.classList.toggle("on", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      render();
+    });
+  });
+
+  var search = document.getElementById("q");
+  search.addEventListener("input", function() {
+    state.q = search.value.trim().toLowerCase();
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

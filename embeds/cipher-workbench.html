@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CNS Lab Dossier — Cipher Workbench</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#F7F4EC;color:#171717}
+body{font-family:Georgia,'Times New Roman',serif;font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.cw{max-width:1000px;margin:0 auto;padding:20px 18px 14px;background:#F7F4EC}
+.eyebrow{font-family:'Segoe UI',Arial,sans-serif;font-size:10px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:#9E3320;margin:0 0 5px}
+h2{font-family:Georgia,'Times New Roman',serif;font-size:30px;line-height:1.08;font-weight:400;margin:0 0 6px;letter-spacing:-.01em}
+.lede{margin:0;color:#3D3A35;font-size:13.5px;max-width:760px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid #D8D1C4;margin:14px 0 0;padding:0}
+.tab{font-family:'Segoe UI',Arial,sans-serif;font-size:12px;font-weight:600;letter-spacing:.03em;background:transparent;border:0;border-bottom:3px solid transparent;color:#6E6A62;padding:9px 13px 8px;cursor:pointer;margin-bottom:-1px}
+.tab:hover{color:#171717}
+.tab[aria-selected="true"]{color:#171717;border-bottom-color:#C8452D}
+.tab:focus-visible,input:focus-visible,button:focus-visible{outline:2px solid #C8452D;outline-offset:2px}
+.panel{padding-top:13px}
+.panel[hidden]{display:none}
+.panel-head{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;justify-content:space-between;margin-bottom:9px}
+.panel-head h3{font-family:'Segoe UI',Arial,sans-serif;font-size:13px;letter-spacing:.01em;margin:0;color:#171717}
+.panel-head p{margin:0;font-size:12px;color:#6E6A62}
+.fields{display:grid;grid-template-columns:1.05fr 1.7fr .55fr;gap:9px}
+.fields.two{grid-template-columns:1.7fr .55fr}
+.field label{display:block;font-family:'Segoe UI',Arial,sans-serif;font-size:9.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#6E6A62;margin-bottom:3px}
+.field input{width:100%;font-family:Consolas,'Courier New',monospace;font-size:13px;line-height:1.3;padding:8px 9px;border:1px solid #C9C0B1;border-radius:3px;background:#fff;color:#171717}
+.field input:focus{border-color:#0F6B66}
+.actions{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:9px 0 10px}
+.btn{font-family:'Segoe UI',Arial,sans-serif;font-size:11px;font-weight:600;letter-spacing:.02em;padding:7px 11px;border:1px solid #171717;border-radius:3px;background:#171717;color:#fff;cursor:pointer}
+.btn:hover{background:#3D3A35}
+.btn.ghost{background:transparent;color:#3D3A35;border-color:#C9C0B1}
+.btn.ghost:hover{border-color:#171717;color:#171717;background:#fff}
+.hint{font-family:'Segoe UI',Arial,sans-serif;font-size:10.5px;color:#6E6A62}
+.hint code{font-family:Consolas,'Courier New',monospace;font-size:10px;color:#3D3A35;background:#EFEAE0;padding:1px 4px;border-radius:2px}
+.screens{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 10px}
+.screens.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.screen{background:#14181D;color:#E8E6E1;border-radius:3px;padding:8px 10px;min-width:0}
+.screen small{display:block;font-family:'Segoe UI',Arial,sans-serif;font-size:8.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#8FD3C7;margin-bottom:3px}
+.screen output{display:block;font-family:Consolas,'Courier New',monospace;font-size:13px;line-height:1.4;word-break:break-all;white-space:pre-wrap;color:#E8E6E1}
+.screen.recovered output{color:#8FD3C7}
+.work{display:grid;grid-template-columns:300px minmax(0,1fr);gap:12px;align-items:start}
+.box{background:rgba(255,255,255,.62);border:1px solid #D8D1C4;border-radius:4px;padding:9px 10px;min-width:0}
+.box h4{font-family:'Segoe UI',Arial,sans-serif;font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#6E6A62;margin:0 0 6px}
+.matrix{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;max-width:235px}
+.matrix span{display:flex;align-items:center;justify-content:center;aspect-ratio:1/1;background:#fff;border:1px solid #D8D1C4;border-radius:2px;font-family:Consolas,'Courier New',monospace;font-size:15px;font-weight:700;color:#171717}
+.digraphs{display:flex;flex-wrap:wrap;gap:4px;margin:0}
+.digraphs span{font-family:Consolas,'Courier New',monospace;font-size:11.5px;font-weight:700;background:#EFEAE0;border:1px solid #D8D1C4;border-radius:2px;padding:2px 5px;color:#3D3A35}
+.matrix-note{font-family:'Segoe UI',Arial,sans-serif;font-size:10px;color:#6E6A62;margin:6px 0 0}
+.trace-wrap{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+table.trace{width:100%;border-collapse:collapse;font-family:Consolas,'Courier New',monospace;font-size:10.5px}
+table.trace th{text-align:left;font-family:'Segoe UI',Arial,sans-serif;font-size:8.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#6E6A62;padding:0 4px 3px 0;border-bottom:1px solid #D8D1C4}
+table.trace td{padding:3px 4px 3px 0;border-bottom:1px dotted #DED8CC;vertical-align:top;color:#3D3A35}
+table.trace td:first-child{font-weight:700;color:#171717}
+table.trace td:last-child{font-family:'Segoe UI',Arial,sans-serif;font-size:9.5px;color:#6E6A62;white-space:nowrap}
+.round{display:inline-flex;align-items:center;gap:5px;font-family:'Segoe UI',Arial,sans-serif;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:2px;padding:3px 6px}
+.round.pass{background:#E3F0ED;color:#0B4F4B}
+.round.fail{background:#F6DFD9;color:#7C2818}
+.caesar-out{display:grid;grid-template-columns:1fr 250px;gap:12px;align-items:start}
+.bf{max-height:198px;overflow:auto;border:1px solid #D8D1C4;border-radius:3px;background:#fff}
+.bf-row{display:grid;grid-template-columns:42px 1fr;gap:5px;padding:4px 7px;border-bottom:1px dotted #E5DFD4;font-family:Consolas,'Courier New',monospace;font-size:10.5px;line-height:1.35}
+.bf-row:last-child{border-bottom:0}
+.bf-row b{color:#9E3320}
+.bf-row.hit{background:#E3F0ED}
+.bf-row.hit b{color:#0B4F4B}
+.bf-row span{word-break:break-word;color:#3D3A35}
+.foot{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:space-between;border-top:1px solid #D8D1C4;margin-top:11px;padding-top:8px;font-family:'Segoe UI',Arial,sans-serif;font-size:10px;color:#6E6A62;line-height:1.4}
+.foot b{color:#3D3A35}
+@media(max-width:780px){.cw{padding:16px 13px 12px}h2{font-size:25px}.fields,.fields.two{grid-template-columns:1fr}.fields .field:nth-child(3){max-width:140px}.work,.caesar-out{grid-template-columns:1fr}.trace-wrap{grid-template-columns:1fr}.screens,.screens.two{grid-template-columns:1fr}.matrix{max-width:100%}}
+</style>
+</head>
+<body>
+<div class="cw">
+  <header>
+    <p class="eyebrow">Interactive · Classical Ciphers · Part I</p>
+    <h2>Cipher Workbench</h2>
+    <p class="lede">Two algorithms from Part I running entirely in your browser. The logic mirrors the Python implementations; the verified transcripts remain the authoritative evidence.</p>
+  </header>
+
+  <div class="tabs" role="tablist" aria-label="Choose a cipher">
+    <button class="tab" id="tab-playfair" role="tab" aria-selected="true" aria-controls="panel-playfair" data-tab="playfair" type="button">Playfair cipher</button>
+    <button class="tab" id="tab-caesar" role="tab" aria-selected="false" aria-controls="panel-caesar" data-tab="caesar" type="button" tabindex="-1">Caesar cipher</button>
+  </div>
+
+  <section class="panel" id="panel-playfair" role="tabpanel" aria-labelledby="tab-playfair">
+    <div class="panel-head">
+      <h3>Playfair · digraph substitution</h3>
+      <p>Verified default: <code>MONARCHY</code> + <code>INSTRUMENTS</code> → <code>GATLMZCLRQXA</code></p>
+    </div>
+    <div class="fields">
+      <div class="field"><label for="pf-keyword">Keyword</label><input id="pf-keyword" type="text" value="MONARCHY" maxlength="40" spellcheck="false" autocomplete="off"></div>
+      <div class="field"><label for="pf-plain">Plaintext</label><input id="pf-plain" type="text" value="INSTRUMENTS" maxlength="160" spellcheck="false" autocomplete="off"></div>
+      <div class="field"><label for="pf-filler">Filler</label><input id="pf-filler" type="text" value="X" maxlength="1" spellcheck="false" autocomplete="off"></div>
+    </div>
+    <div class="actions">
+      <button class="btn" id="pf-reset" type="button">Reset verified vector</button>
+      <span class="hint">I/J share one cell. Repeated letters are split with the filler; odd endings are padded.</span>
+    </div>
+    <div class="screens">
+      <div class="screen"><small>Prepared plaintext</small><output id="pf-prepared">—</output></div>
+      <div class="screen"><small>Ciphertext</small><output id="pf-cipher">—</output></div>
+      <div class="screen recovered"><small>Recovered plaintext</small><output id="pf-recovered">—</output></div>
+    </div>
+    <div class="work">
+      <div class="box">
+        <h4>5 × 5 key matrix</h4>
+        <div class="matrix" id="pf-matrix" aria-label="Playfair key matrix"></div>
+        <p class="matrix-note">J is merged into I; unused letters fill the matrix in alphabetical order.</p>
+      </div>
+      <div class="box">
+        <h4>Digraph preparation</h4>
+        <div class="digraphs" id="pf-pairs"></div>
+        <p class="matrix-note" id="pf-filler-note"></p>
+      </div>
+    </div>
+    <div class="trace-wrap">
+      <div class="box">
+        <h4>Encryption trace <span class="round pass" id="pf-status">PASS</span></h4>
+        <table class="trace"><thead><tr><th>Plain</th><th>Cipher</th><th>Rule</th></tr></thead><tbody id="pf-enc-trace"></tbody></table>
+      </div>
+      <div class="box">
+        <h4>Decryption trace</h4>
+        <table class="trace"><thead><tr><th>Cipher</th><th>Recovered</th><th>Inverse rule</th></tr></thead><tbody id="pf-dec-trace"></tbody></table>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-caesar" role="tabpanel" aria-labelledby="tab-caesar" hidden>
+    <div class="panel-head">
+      <h3>Caesar · shift cipher with brute force</h3>
+      <p>Verified default: shift <code>+7</code> · recovery at <code>k = 07</code></p>
+    </div>
+    <div class="fields two">
+      <div class="field"><label for="cs-plain">Plaintext</label><input id="cs-plain" type="text" value="KLE Tech University - Belagavi 2026" maxlength="160" spellcheck="false" autocomplete="off"></div>
+      <div class="field"><label for="cs-shift">Shift (mod 26)</label><input id="cs-shift" type="number" value="7" min="0" max="25" step="1"></div>
+    </div>
+    <div class="actions">
+      <button class="btn" id="cs-reset" type="button">Reset verified vector</button>
+      <span class="hint">Letters shift; case, spaces, punctuation and digits are preserved.</span>
+    </div>
+    <div class="caesar-out">
+      <div>
+        <div class="screens two">
+          <div class="screen"><small>Ciphertext</small><output id="cs-cipher">—</output></div>
+          <div class="screen recovered"><small>Decrypted</small><output id="cs-decrypted">—</output></div>
+        </div>
+        <div class="actions" style="margin:0 0 0">
+          <span class="round pass" id="cs-status">PASS</span>
+          <span class="hint">Round-trip check compares the recovered text with the input.</span>
+        </div>
+      </div>
+      <div>
+        <div class="box" style="padding:0;overflow:hidden">
+          <h4 style="padding:9px 10px 0;margin-bottom:5px">Brute force · keys 01–25 <span style="font-weight:400;text-transform:none;letter-spacing:0;color:#8A857B">· scroll for all</span></h4>
+          <div class="bf" id="cs-bf" tabindex="0" aria-label="Brute force candidates"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="foot"><span><b>Runs locally:</b> no network requests, cookies or stored inputs.</span><span><b>Source of truth:</b> code/exp01_playfair.py · code/exp03_caesar.py · journal pp. 04–07, 12–14</span></div>
+</div>
+<script>
+(function(){
+  function byId(id){ return document.getElementById(id); }
+  var A = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  var ALPHA25 = "ABCDEFGHIKLMNOPQRSTUVWXYZ";
+
+  function normaliseLetter(raw, fallback){
+    var ch = String(raw || "").toUpperCase().replace(/J/g, "I").replace(/[^A-Z]/g, "").charAt(0);
+    return ch && ALPHA25.indexOf(ch) !== -1 ? ch : fallback;
+  }
+
+  function buildMatrix(keyword){
+    var seen = [];
+    var source = String(keyword || "").toUpperCase().replace(/J/g, "I");
+    Array.from(source).forEach(function(ch){
+      if (ch >= "A" && ch <= "Z" && seen.indexOf(ch) === -1) seen.push(ch);
+    });
+    Array.from(ALPHA25).forEach(function(ch){ if (seen.indexOf(ch) === -1) seen.push(ch); });
+    var matrix = [];
+    for (var i = 0; i < 25; i += 5) matrix.push(seen.slice(i, i + 5));
+    return matrix;
+  }
+
+  function locate(matrix, ch){
+    for (var r = 0; r < 5; r++) {
+      var c = matrix[r].indexOf(ch);
+      if (c !== -1) return { r: r, c: c };
+    }
+    throw new Error("character not in matrix: " + ch);
+  }
+
+  function prepare(text, filler){
+    var clean = Array.from(String(text || "").toUpperCase().replace(/J/g, "I")).filter(function(ch){
+      return ch >= "A" && ch <= "Z";
+    });
+    var pairs = [];
+    var i = 0;
+    while (i < clean.length) {
+      var a = clean[i];
+      if (i + 1 < clean.length) {
+        var b = clean[i + 1];
+        if (a === b) { pairs.push(a + filler); i += 1; }
+        else { pairs.push(a + b); i += 2; }
+      } else { pairs.push(a + filler); i += 1; }
+    }
+    return pairs;
+  }
+
+  function transformPair(matrix, pair, step){
+    var a = locate(matrix, pair.charAt(0));
+    var b = locate(matrix, pair.charAt(1));
+    if (a.r === b.r) {
+      return { text: matrix[a.r][(a.c + step + 5) % 5] + matrix[b.r][(b.c + step + 5) % 5], rule: "same row" };
+    }
+    if (a.c === b.c) {
+      return { text: matrix[(a.r + step + 5) % 5][a.c] + matrix[(b.r + step + 5) % 5][b.c], rule: "same column" };
+    }
+    return { text: matrix[a.r][b.c] + matrix[b.r][a.c], rule: "rectangle" };
+  }
+
+  function transform(matrix, pairs, step){
+    var out = "";
+    var trace = [];
+    pairs.forEach(function(pair){
+      var res = transformPair(matrix, pair, step);
+      out += res.text;
+      trace.push({ pair: pair, result: res.text, rule: res.rule });
+    });
+    return { text: out, trace: trace };
+  }
+
+  function setOutput(node, text){
+    node.textContent = text || "—";
+  }
+
+  function setStatus(node, pass){
+    node.textContent = pass ? "PASS" : "FAIL";
+    node.className = "round " + (pass ? "pass" : "fail");
+  }
+
+  var pfKeyword = byId("pf-keyword"), pfPlain = byId("pf-plain"), pfFiller = byId("pf-filler");
+  var pfMatrix = byId("pf-matrix"), pfPairs = byId("pf-pairs"), pfFillerNote = byId("pf-filler-note");
+  var pfEncTrace = byId("pf-enc-trace"), pfDecTrace = byId("pf-dec-trace");
+
+  function renderTrace(tbody, rows){
+    tbody.textContent = "";
+    if (!rows.length) {
+      var empty = document.createElement("tr");
+      var cell = document.createElement("td");
+      cell.colSpan = 3;
+      cell.textContent = "No digraphs to process.";
+      empty.appendChild(cell);
+      tbody.appendChild(empty);
+      return;
+    }
+    rows.forEach(function(row){
+      var tr = document.createElement("tr");
+      [row.pair, row.result, row.rule].forEach(function(value){
+        var td = document.createElement("td");
+        td.textContent = value;
+        tr.appendChild(td);
+      });
+      tbody.appendChild(tr);
+    });
+  }
+
+  function runPlayfair(){
+    var filler = normaliseLetter(pfFiller.value, "X");
+    if (pfFiller.value !== filler) pfFiller.value = filler;
+    var matrix = buildMatrix(pfKeyword.value);
+    var pairs = prepare(pfPlain.value, filler);
+    var enc = transform(matrix, pairs, 1);
+    var cipherPairs = [];
+    for (var i = 0; i < enc.text.length; i += 2) cipherPairs.push(enc.text.slice(i, i + 2));
+    var dec = transform(matrix, cipherPairs, -1);
+    var recovered = dec.text;
+    var pass = recovered === pairs.join("");
+
+    pfMatrix.textContent = "";
+    matrix.forEach(function(row){
+      row.forEach(function(ch){
+        var cell = document.createElement("span");
+        cell.textContent = ch;
+        pfMatrix.appendChild(cell);
+      });
+    });
+    pfPairs.textContent = "";
+    if (!pairs.length) {
+      var none = document.createElement("span");
+      none.textContent = "—";
+      pfPairs.appendChild(none);
+    } else {
+      pairs.forEach(function(pair){
+        var chip = document.createElement("span");
+        chip.textContent = pair;
+        pfPairs.appendChild(chip);
+      });
+    }
+    pfFillerNote.textContent = "Filler in use: " + filler + " · " + (pairs.length ? pairs.length + " digraph(s)" : "no letters in input");
+    setOutput(byId("pf-prepared"), pairs.join(" "));
+    setOutput(byId("pf-cipher"), enc.text);
+    setOutput(byId("pf-recovered"), recovered);
+    setStatus(byId("pf-status"), pass);
+    renderTrace(pfEncTrace, enc.trace);
+    renderTrace(pfDecTrace, dec.trace);
+  }
+
+  function resetPlayfair(){
+    pfKeyword.value = "MONARCHY";
+    pfPlain.value = "INSTRUMENTS";
+    pfFiller.value = "X";
+    runPlayfair();
+  }
+
+  [pfKeyword, pfPlain].forEach(function(input){ input.addEventListener("input", runPlayfair); });
+  pfFiller.addEventListener("input", runPlayfair);
+  pfFiller.addEventListener("blur", function(){
+    var filler = normaliseLetter(pfFiller.value, "X");
+    pfFiller.value = filler;
+    runPlayfair();
+  });
+  byId("pf-reset").addEventListener("click", resetPlayfair);
+
+  var csPlain = byId("cs-plain"), csShift = byId("cs-shift"), csBf = byId("cs-bf");
+
+  function shiftText(text, k){
+    var out = "";
+    Array.from(String(text || "")).forEach(function(ch){
+      var code = ch.charCodeAt(0);
+      if (ch >= "A" && ch <= "Z") out += String.fromCharCode(((code - 65 + k) % 26 + 26) % 26 + 65);
+      else if (ch >= "a" && ch <= "z") out += String.fromCharCode(((code - 97 + k) % 26 + 26) % 26 + 97);
+      else out += ch;
+    });
+    return out;
+  }
+
+  function runCaesar(){
+    var raw = parseInt(csShift.value, 10);
+    var shift = Number.isFinite(raw) ? ((raw % 26) + 26) % 26 : 7;
+    if (String(raw) !== String(shift) && document.activeElement !== csShift) csShift.value = shift;
+    var cipher = shiftText(csPlain.value, shift);
+    var decrypted = shiftText(cipher, -shift);
+    var pass = decrypted === csPlain.value;
+    setOutput(byId("cs-cipher"), cipher);
+    setOutput(byId("cs-decrypted"), decrypted);
+    setStatus(byId("cs-status"), pass);
+    csBf.textContent = "";
+    var hitRow = null;
+    for (var k = 1; k <= 25; k++) {
+      var row = document.createElement("div");
+      row.className = "bf-row" + (k === shift ? " hit" : "");
+      var num = document.createElement("b");
+      num.textContent = "k=" + String(k).padStart(2, "0");
+      var text = document.createElement("span");
+      text.textContent = shiftText(cipher, -k);
+      row.appendChild(num);
+      row.appendChild(text);
+      csBf.appendChild(row);
+      if (k === shift) hitRow = row;
+    }
+    if (hitRow && csBf.firstElementChild) {
+      var relativeTop = hitRow.offsetTop - csBf.firstElementChild.offsetTop;
+      csBf.scrollTop = Math.max(0, relativeTop - (csBf.clientHeight - hitRow.offsetHeight) / 2);
+    } else {
+      csBf.scrollTop = 0;
+    }
+  }
+
+  function resetCaesar(){
+    csPlain.value = "KLE Tech University - Belagavi 2026";
+    csShift.value = "7";
+    runCaesar();
+  }
+
+  csPlain.addEventListener("input", runCaesar);
+  csShift.addEventListener("input", runCaesar);
+  csShift.addEventListener("blur", function(){
+    var raw = parseInt(csShift.value, 10);
+    csShift.value = Number.isFinite(raw) ? ((raw % 26) + 26) % 26 : 7;
+    runCaesar();
+  });
+  byId("cs-reset").addEventListener("click", resetCaesar);
+
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+  function activateTab(tab, focus){
+    tabs.forEach(function(t){
+      var selected = t === tab;
+      t.setAttribute("aria-selected", selected ? "true" : "false");
+      t.tabIndex = selected ? 0 : -1;
+      var panel = byId("panel-" + t.getAttribute("data-tab"));
+      if (selected) panel.removeAttribute("hidden"); else panel.setAttribute("hidden", "");
+    });
+    if (tab.getAttribute("data-tab") === "caesar") runCaesar();
+    if (focus) tab.focus();
+  }
+  tabs.forEach(function(tab, index){
+    tab.addEventListener("click", function(){ activateTab(tab, false); });
+    tab.addEventListener("keydown", function(event){
+      var next = null;
+      if (event.key === "ArrowRight") next = tabs[(index + 1) % tabs.length];
+      if (event.key === "ArrowLeft") next = tabs[(index - 1 + tabs.length) % tabs.length];
+      if (event.key === "Home") next = tabs[0];
+      if (event.key === "End") next = tabs[tabs.length - 1];
+      if (next) { event.preventDefault(); activateTab(next, true); }
+    });
+  });
+
+  runPlayfair();
+  runCaesar();
+})();
+</script>
+</body>
+</html>

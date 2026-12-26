@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>07 · RSA Algorithm</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+/* -- warm paper base --------------------------------------------------- */
+body {font-family:Georgia,'Times New Roman',serif; background:#F7F4EC; color:#171717; margin:0; padding:20px; line-height:1.6;}
+h1, h2, h3 {font-weight:700; color:#171717; margin:1.5em 0 0.5em 0;}
+h1 {font-size:2.5rem;} h2 {font-size:1.8rem;} h3 {font-size:1.3rem;}
+a {color:#C8452D; text-decoration:underline;} a:hover {color:#B63A25;}
+/* -- vermilion accent ---------------------------------------------------- */
+.vermilion {color:#C8452D;}
+.vermilion-bg {background-color:#C8452D; color:#fff;}
+/* -- teal accent --------------------------------------------------------- */
+.teal {color:#0F6B66;}
+.teal-bg {background-color:#0F6B66; color:#fff;}
+/* -- code panels --------------------------------------------------------- */
+code {background:#14181D; color:#F7F4EC; padding:2px 4px; border-radius:3px; font-family:Consolas,'Courier New',monospace;}
+pre {background:#14181D; color:#F7F4EC; padding:1em; border-radius:3px; overflow:auto; font-family:Consolas,'Courier New',monospace;}
+/* -- callout styles ------------------------------------------------------- */
+.callout {border-left:4px solid #0F6B66; background:#F7F4EC; padding:1em 1em 1em 1.5em; margin:1em 0;}
+.callout .teal {color:#0F6B66;}
+
+/* -- three‑card grid ----------------------------------------------------- */
+.grid3 {display:grid; grid-template-columns:1fr 1fr 1fr; gap:1em; margin:1em 0;}
+.grid3 > div {background:#F7F4EC; border:1px solid #D8D1C4; padding:0.8em; border-radius:4px;}
+
+/* -- table basics -------------------------------------------------------- */
+table {border-collapse:collapse; width:100%; margin:1em 0;}
+th, td {border:1px solid #D8D1C4; padding:0.5em 0.75em; text-align:left;}
+th {background:#171717; color:#F7F4EC;}
+
+/* -- embedded iframes (cipher / atlas) ----------------------------------- */
+.embed-iframe {width:100%; aspect-ratio:16/9; border:none; margin:1em 0;}
+</style>
+</head>
+<body>
+<h1>07 · RSA Algorithm</h1>
+<p class="vermilion"><em>Experiment 07 · Part I · Cryptographic Algorithms</em> RSA Algorithm</p>
+<div class="callout"><strong>Evidence status · Genuine</strong><br>Genuine execution; textbook RSA round-trip, valid signature and tampered-message rejection verified.</div>
+<p>Implement RSA key generation, encryption/decryption and digital signature verification.</p>
+<p>Write a program that selects two primes, computes the RSA modulus and totient, derives a public/private key pair, encrypts and decrypts a message, and signs/verifies a message digest.</p>
+<p>RSA is an asymmetric cryptosystem whose security relies on the difficulty of factoring a large composite modulus n = p·q. The public key is (e, n) and the private key is (d, n), where e·d ≡ 1 mod φ(n). Encryption computes c = m^e mod n; decryption computes m = c^d mod n. A signature applies the private key to a digest and is verified with the public key.</p>
+<!-- unknown block type: list -->
+<table>
+<tr><th>Parameter</th><th>Value</th></tr>
+<tr><td>cells</td></tr>
+<tr><td>cells</td></tr>
+<tr><td>cells</td></tr>
+<tr><td>cells</td></tr>
+</table>
+<table>
+<tr><th>Field</th><th>Record</th></tr>
+<tr><td>cells</td></tr>
+<tr><td>cells</td></tr>
+<tr><td>cells</td></tr>
+<tr><td>cells</td></tr>
+<tr><td>cells</td></tr>
+<tr><td>cells</td></tr>
+</table>
+<p>The modulus n and totient are computed from the chosen primes. Encryption and decryption recover the original message, and the signature verifies with the public key. A tampered message produces a different digest and fails verification.</p>
+<p>Textbook RSA is deterministic and vulnerable to chosen-ciphertext attacks; real systems use OAEP padding for encryption and PSS for signatures. The primes here are small for demonstration; production RSA keys should be at least 2048 bits, with private keys protected and key generation using a trusted library.</p>
+<p>RSA key generation, encryption, decryption and signature verification were implemented and verified. The experiment demonstrates the public/private key relationship and the need for padding in practice.</p>
+<!-- unknown block type: list -->
+<!-- unknown block type: list -->
+<a href="06 · AES" class="vermilion">← 06 · AES</a> <a href="08 · RC4" class="vermilion">08 · RC4 →</a>
+</body></html>

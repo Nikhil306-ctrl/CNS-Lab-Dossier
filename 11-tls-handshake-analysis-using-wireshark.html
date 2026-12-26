@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>11 · TLS Handshake Analysis Using Wireshark</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+/* -- warm paper base --------------------------------------------------- */
+body {font-family:Georgia,'Times New Roman',serif; background:#F7F4EC; color:#171717; margin:0; padding:20px; line-height:1.6;}
+h1, h2, h3 {font-weight:700; color:#171717; margin:1.5em 0 0.5em 0;}
+h1 {font-size:2.5rem;} h2 {font-size:1.8rem;} h3 {font-size:1.3rem;}
+a {color:#C8452D; text-decoration:underline;} a:hover {color:#B63A25;}
+/* -- vermilion accent ---------------------------------------------------- */
+.vermilion {color:#C8452D;}
+.vermilion-bg {background-color:#C8452D; color:#fff;}
+/* -- teal accent --------------------------------------------------------- */
+.teal {color:#0F6B66;}
+.teal-bg {background-color:#0F6B66; color:#fff;}
+/* -- code panels --------------------------------------------------------- */
+code {background:#14181D; color:#F7F4EC; padding:2px 4px; border-radius:3px; font-family:Consolas,'Courier New',monospace;}
+pre {background:#14181D; color:#F7F4EC; padding:1em; border-radius:3px; overflow:auto; font-family:Consolas,'Courier New',monospace;}
+/* -- callout styles ------------------------------------------------------- */
+.callout {border-left:4px solid #0F6B66; background:#F7F4EC; padding:1em 1em 1em 1.5em; margin:1em 0;}
+.callout .teal {color:#0F6B66;}
+
+/* -- three‑card grid ----------------------------------------------------- */
+.grid3 {display:grid; grid-template-columns:1fr 1fr 1fr; gap:1em; margin:1em 0;}
+.grid3 > div {background:#F7F4EC; border:1px solid #D8D1C4; padding:0.8em; border-radius:4px;}
+
+/* -- table basics -------------------------------------------------------- */
+table {border-collapse:collapse; width:100%; margin:1em 0;}
+th, td {border:1px solid #D8D1C4; padding:0.5em 0.75em; text-align:left;}
+th {background:#171717; color:#F7F4EC;}
+
+/* -- embedded iframes (cipher / atlas) ----------------------------------- */
+.embed-iframe {width:100%; aspect-ratio:16/9; border:none; margin:1em 0;}
+</style>
+</head>
+<body>
+<h1>11 · TLS Handshake Analysis Using Wireshark</h1>
+<p class="vermilion"><em>Experiment 11 · Part II · Network Security and Protocol Analysis</em> TLS Handshake Analysis Using Wireshark</p>
+<div class="callout"><strong>Evidence status · Partial</strong><br>Genuine TLS 1.3 loopback probe (5/5 trials, AES-256-GCM). Wireshark/TShark capture NOT performed; the separate packet list is explicitly illustrative.</div>
+<p>Analyse a TLS handshake using Wireshark and a local TLS 1.3 loopback probe, identifying the negotiated version, cipher suite, certificate and handshake timing.</p>
+<p>Capture and inspect an HTTPS/TLS handshake, identify ClientHello, ServerHello, Certificate and Finished messages, compare TLS 1.2 and TLS 1.3 behaviour, and measure handshake latency on a local loopback connection.</p>
+<p>TLS 1.3 uses a 1-RTT handshake: ClientHello carries key shares and supported versions; ServerHello selects the version and cipher suite; the server sends EncryptedExtensions, Certificate, CertificateVerify and Finished; the client sends Finished. TLS 1.2 requires additional round trips and exposes more handshake metadata. Certificates bind the server&#x27;s public key to its identity and are validated against a trust store.</p>
+<img src="portfolio/assets/diagram-tls-handshake.png" alt="Conceptual TLS 1.3 one-round-trip handshake sequence" style="max-width:100%; height:auto; margin:1em 0;">
+<p class="vermilion"><em>Conceptual TLS 1.3 sequence. This is a teaching diagram, not a Wireshark packet capture.</em></p>
+<!-- unknown block type: list -->
+<table>
+<tr><th>Parameter</th><th>Value</th></tr>
+<tr><td>cells</td></tr>
+<tr><td>cells</td></tr>
+<tr><td>cells</td></tr>
+<tr><td>cells</td></tr>
+</table>
+<table>
+<tr><th>Field</th><th>Record</th></tr>
+<tr><td>cells</td></tr>
+<tr><td>cells</td></tr>
+<tr><td>cells</td></tr>
+<tr><td>cells</td></tr>
+<tr><td>cells</td></tr>
+<tr><td>cells</td></tr>
+</table>
+<p>The local probe negotiates TLS 1.3 with TLS_AES_256_GCM_SHA384 and a self-signed certificate for cns-lab.local. Five fresh connections complete without alerts; the first trial includes cold-start overhead, while steady-state trials are faster. Wireshark UI capture requires Wireshark/Npcap and is marked separately if unavailable.</p>
+<p>TLS 1.3 removes obsolete algorithms, encrypts more handshake metadata and provides forward secrecy through ephemeral key exchange. Certificate validation is essential: a self-signed certificate is acceptable only for a local lab. Production deployments must use trusted certificates, HSTS, secure cipher suites and proper hostname verification.</p>
+<p>A local TLS 1.3 handshake was executed and analysed. The negotiated version, cipher suite, certificate identity and timing were recorded; the Wireshark packet-level view is documented with the display filter and expected packet sequence.</p>
+<!-- unknown block type: list -->
+<!-- unknown block type: list -->
+<a href="10 · Diffie–Hellman" class="vermilion">← 10 · Diffie–Hellman</a> <a href="12 · PKI" class="vermilion">12 · PKI →</a>
+</body></html>

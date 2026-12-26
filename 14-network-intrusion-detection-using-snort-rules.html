@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>14 · Network Intrusion Detection Using Snort Rules</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+/* -- warm paper base --------------------------------------------------- */
+body {font-family:Georgia,'Times New Roman',serif; background:#F7F4EC; color:#171717; margin:0; padding:20px; line-height:1.6;}
+h1, h2, h3 {font-weight:700; color:#171717; margin:1.5em 0 0.5em 0;}
+h1 {font-size:2.5rem;} h2 {font-size:1.8rem;} h3 {font-size:1.3rem;}
+a {color:#C8452D; text-decoration:underline;} a:hover {color:#B63A25;}
+/* -- vermilion accent ---------------------------------------------------- */
+.vermilion {color:#C8452D;}
+.vermilion-bg {background-color:#C8452D; color:#fff;}
+/* -- teal accent --------------------------------------------------------- */
+.teal {color:#0F6B66;}
+.teal-bg {background-color:#0F6B66; color:#fff;}
+/* -- code panels --------------------------------------------------------- */
+code {background:#14181D; color:#F7F4EC; padding:2px 4px; border-radius:3px; font-family:Consolas,'Courier New',monospace;}
+pre {background:#14181D; color:#F7F4EC; padding:1em; border-radius:3px; overflow:auto; font-family:Consolas,'Courier New',monospace;}
+/* -- callout styles ------------------------------------------------------- */
+.callout {border-left:4px solid #0F6B66; background:#F7F4EC; padding:1em 1em 1em 1.5em; margin:1em 0;}
+.callout .teal {color:#0F6B66;}
+
+/* -- three‑card grid ----------------------------------------------------- */
+.grid3 {display:grid; grid-template-columns:1fr 1fr 1fr; gap:1em; margin:1em 0;}
+.grid3 > div {background:#F7F4EC; border:1px solid #D8D1C4; padding:0.8em; border-radius:4px;}
+
+/* -- table basics -------------------------------------------------------- */
+table {border-collapse:collapse; width:100%; margin:1em 0;}
+th, td {border:1px solid #D8D1C4; padding:0.5em 0.75em; text-align:left;}
+th {background:#171717; color:#F7F4EC;}
+
+/* -- embedded iframes (cipher / atlas) ----------------------------------- */
+.embed-iframe {width:100%; aspect-ratio:16/9; border:none; margin:1em 0;}
+</style>
+</head>
+<body>
+<h1>14 · Network Intrusion Detection Using Snort Rules</h1>
+<p class="vermilion"><em>Experiment 14 · Part II · Network Security and Protocol Analysis</em> Network Intrusion Detection Using Snort Rules</p>
+<div class="callout"><strong>Evidence status · Illustrative</strong><br>Snort unavailable. Rule syntax parsed and matching/non-matching cases simulated; output is explicitly NOT a Snort alert and real Snort execution is NOT performed.</div>
+<p>Write a Snort IDS rule for suspicious ICMP traffic and analyse the alert that should be generated when the rule matches.</p>
+<p>Create a Snort rule that alerts on ICMP traffic to a protected subnet, explain each rule field, and demonstrate the expected alert for a matching test packet. Run Snort if the tool is available; otherwise use a clearly labelled rule-syntax and alert simulator.</p>
+<p>Snort is a signature-based intrusion detection system. A rule has an action (alert, pass, drop), protocol, source/destination addresses and ports, direction operator, and options such as msg, sid, rev, content and flags. When a packet matches the rule header and options, Snort generates an alert. IDS complements a firewall by detecting suspicious patterns rather than only blocking traffic.</p>
+<!-- unknown block type: list -->
+<table>
+<tr><th>Parameter</th><th>Value</th></tr>
+<tr><td>cells</td></tr>
+<tr><td>cells</td></tr>
+<tr><td>cells</td></tr>
+</table>
+<table>
+<tr><th>Field</th><th>Record</th></tr>
+<tr><td>cells</td></tr>
+<tr><td>cells</td></tr>
+<tr><td>cells</td></tr>
+<tr><td>cells</td></tr>
+<tr><td>cells</td></tr>
+<tr><td>cells</td></tr>
+</table>
+<p>Snort is not installed in this environment, so the real Snort execution is marked as requiring an external tool. The rule syntax is valid, and the illustrative simulator matches the test packet and emits the expected alert format. Real execution requires Snort/Npcap and appropriate privileges.</p>
+<p>Signature-based IDS is effective for known patterns but can miss novel attacks and produce false positives. Rules should be tuned, logged and reviewed. An IDS is not a substitute for a firewall or secure configuration; defence in depth combines prevention, detection and response.</p>
+<p>A Snort rule for ICMP monitoring was written and explained. The expected alert was demonstrated with a clearly labelled simulator; real Snort execution is documented as an environment limitation.</p>
+<!-- unknown block type: list -->
+<!-- unknown block type: list -->
+<a href="13 · Firewall" class="vermilion">← 13 · Firewall</a> <a href="15 · JWT" class="vermilion">15 · JWT →</a>
+</body></html>

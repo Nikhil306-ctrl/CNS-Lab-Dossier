@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>16 · OAuth 2.0 Authorization Code Flow with PKCE</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+/* -- warm paper base --------------------------------------------------- */
+body {font-family:Georgia,'Times New Roman',serif; background:#F7F4EC; color:#171717; margin:0; padding:20px; line-height:1.6;}
+h1, h2, h3 {font-weight:700; color:#171717; margin:1.5em 0 0.5em 0;}
+h1 {font-size:2.5rem;} h2 {font-size:1.8rem;} h3 {font-size:1.3rem;}
+a {color:#C8452D; text-decoration:underline;} a:hover {color:#B63A25;}
+/* -- vermilion accent ---------------------------------------------------- */
+.vermilion {color:#C8452D;}
+.vermilion-bg {background-color:#C8452D; color:#fff;}
+/* -- teal accent --------------------------------------------------------- */
+.teal {color:#0F6B66;}
+.teal-bg {background-color:#0F6B66; color:#fff;}
+/* -- code panels --------------------------------------------------------- */
+code {background:#14181D; color:#F7F4EC; padding:2px 4px; border-radius:3px; font-family:Consolas,'Courier New',monospace;}
+pre {background:#14181D; color:#F7F4EC; padding:1em; border-radius:3px; overflow:auto; font-family:Consolas,'Courier New',monospace;}
+/* -- callout styles ------------------------------------------------------- */
+.callout {border-left:4px solid #0F6B66; background:#F7F4EC; padding:1em 1em 1em 1.5em; margin:1em 0;}
+.callout .teal {color:#0F6B66;}
+
+/* -- three‑card grid ----------------------------------------------------- */
+.grid3 {display:grid; grid-template-columns:1fr 1fr 1fr; gap:1em; margin:1em 0;}
+.grid3 > div {background:#F7F4EC; border:1px solid #D8D1C4; padding:0.8em; border-radius:4px;}
+
+/* -- table basics -------------------------------------------------------- */
+table {border-collapse:collapse; width:100%; margin:1em 0;}
+th, td {border:1px solid #D8D1C4; padding:0.5em 0.75em; text-align:left;}
+th {background:#171717; color:#F7F4EC;}
+
+/* -- embedded iframes (cipher / atlas) ----------------------------------- */
+.embed-iframe {width:100%; aspect-ratio:16/9; border:none; margin:1em 0;}
+</style>
+</head>
+<body>
+<h1>16 · OAuth 2.0 Authorization Code Flow with PKCE</h1>
+<p class="vermilion"><em>Experiment 16 · Part III · Authentication and Authorization</em> OAuth 2.0 Authorization Code Flow with PKCE</p>
+<div class="callout"><strong>Evidence status · Genuine</strong><br>Genuine local protocol simulation, not a live provider integration. Valid PKCE exchange passes; wrong verifier, redirect mismatch, code reuse and state mismatch rejected.</div>
+<p>Simulate the OAuth 2.0 Authorization Code Flow with Proof Key for Code Exchange (PKCE) and verify its security checks.</p>
+<p>Implement a local simulation of the authorization code flow with PKCE: generate a code verifier and S256 challenge, issue an authorization code bound to the challenge and state, exchange the code with the verifier, and reject wrong verifier, state mismatch and code replay.</p>
+<p>OAuth 2.0 Authorization Code Flow with PKCE protects public clients (such as mobile and single-page apps) against authorization-code interception. The client generates a random code_verifier and sends code_challenge = BASE64URL(SHA256(code_verifier)) in the authorization request. The authorization server returns a code bound to the challenge; the token endpoint requires the original verifier. The client also uses a random state value to prevent CSRF and validates redirect URIs and scopes.</p>
+<!-- unknown block type: list -->
+<table>
+<tr><th>Parameter</th><th>Value</th></tr>
+<tr><td>cells</td></tr>
+<tr><td>cells</td></tr>
+<tr><td>cells</td></tr>
+<tr><td>cells</td></tr>
+</table>
+<table>
+<tr><th>Field</th><th>Record</th></tr>
+<tr><td>cells</td></tr>
+<tr><td>cells</td></tr>
+<tr><td>cells</td></tr>
+<tr><td>cells</td></tr>
+<tr><td>cells</td></tr>
+<tr><td>cells</td></tr>
+</table>
+<img src="portfolio/assets/diagram-oauth-pkce.png" alt="OAuth 2.0 Authorization Code Flow with PKCE local demonstration sequence" style="max-width:100%; height:auto; margin:1em 0;">
+<p class="vermilion"><em>Local PKCE demonstration flow. No live identity provider is involved.</em></p>
+<p>The S256 challenge matches the verifier. A valid exchange returns an access token. A wrong verifier, state mismatch, reused code and mismatched redirect URI are rejected with explicit errors. This is a local protocol simulation, not a live provider integration.</p>
+<p>PKCE prevents authorization-code interception and injection for public clients. The state parameter protects against CSRF, redirect URIs must be pre-registered and compared exactly, codes must be single-use and short-lived, and tokens should be short-lived with minimal scopes. Production flows must use HTTPS and a trusted authorization server.</p>
+<p>The OAuth 2.0 Authorization Code Flow with PKCE was simulated locally. The valid flow succeeded, and the required security checks rejected the negative test cases.</p>
+<!-- unknown block type: list -->
+<!-- unknown block type: list -->
+<a href="15 · JWT" class="vermilion">← 15 · JWT</a> </body></html>
