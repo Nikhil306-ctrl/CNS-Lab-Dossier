@@ -1,53 +1,16 @@
-<!doctype html>
-<html lang="en">
-<head>
-<style>.sitebar{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:16px;margin:-20px -20px 28px;padding:15px 22px;background:#171916;color:#f3eee4;border-bottom:3px solid #c8452d;font:11px Arial,sans-serif;letter-spacing:.08em}.sitebar>a{color:#f3eee4;text-decoration:none;font-weight:bold}.sitebar nav{display:flex;gap:16px;flex-wrap:wrap}.sitebar nav a{color:#e7dfd2;text-decoration:none}.sitebar nav a:hover{color:#f08a70}body{max-width:1120px;margin:auto;padding:20px!important}img{max-width:100%;height:auto}table{display:block;overflow-x:auto}iframe{max-width:100%}.grid3{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}@media(max-width:600px){.sitebar{align-items:flex-start;flex-direction:column;margin:-20px -16px 24px;padding:14px 16px}.sitebar nav{gap:12px}.grid3{grid-template-columns:1fr}h1{font-size:2rem!important}}.sitefoot{margin-top:48px;padding:20px 0;border-top:1px solid #d8d0c2;font:11px Arial,sans-serif;color:#6e7069}.sitefoot a{color:#c8452d}</style>
-<meta charset="utf-8">
-<title>Experiments</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<style>
-/* -- warm paper base --------------------------------------------------- */
-body {font-family:Georgia,'Times New Roman',serif; background:#F7F4EC; color:#171717; margin:0; padding:20px; line-height:1.6;}
-h1, h2, h3 {font-weight:700; color:#171717; margin:1.5em 0 0.5em 0;}
-h1 {font-size:2.5rem;} h2 {font-size:1.8rem;} h3 {font-size:1.3rem;}
-a {color:#C8452D; text-decoration:underline;} a:hover {color:#B63A25;}
-/* -- vermilion accent ---------------------------------------------------- */
-.vermilion {color:#C8452D;}
-.vermilion-bg {background-color:#C8452D; color:#fff;}
-/* -- teal accent --------------------------------------------------------- */
-.teal {color:#0F6B66;}
-.teal-bg {background-color:#0F6B66; color:#fff;}
-/* -- code panels --------------------------------------------------------- */
-code {background:#14181D; color:#F7F4EC; padding:2px 4px; border-radius:3px; font-family:Consolas,'Courier New',monospace;}
-pre {background:#14181D; color:#F7F4EC; padding:1em; border-radius:3px; overflow:auto; font-family:Consolas,'Courier New',monospace;}
-/* -- callout styles ------------------------------------------------------- */
-.callout {border-left:4px solid #0F6B66; background:#F7F4EC; padding:1em 1em 1em 1.5em; margin:1em 0;}
-.callout .teal {color:#0F6B66;}
-
-/* -- three‑card grid ----------------------------------------------------- */
-.grid3 {display:grid; grid-template-columns:1fr 1fr 1fr; gap:1em; margin:1em 0;}
-.grid3 > div {background:#F7F4EC; border:1px solid #D8D1C4; padding:0.8em; border-radius:4px;}
-
-/* -- table basics -------------------------------------------------------- */
-table {border-collapse:collapse; width:100%; margin:1em 0;}
-th, td {border:1px solid #D8D1C4; padding:0.5em 0.75em; text-align:left;}
-th {background:#171717; color:#F7F4EC;}
-
-/* -- embedded iframes (cipher / atlas) ----------------------------------- */
-.embed-iframe {width:100%; aspect-ratio:16/9; border:none; margin:1em 0;}
-</style>
-</head>
-<body>
-<div class="sitebar"><a href="index.html">CNS LAB DOSSIER</a><nav><a href="index.html">Home</a><a href="experiments.html">Experiments</a><a href="evidence-verification.html">Evidence</a><a href="cipher-workbench.html">Workbench</a><a href="about.html">About</a></nav></div>
-<h1>Experiments</h1>
-<p>Sixteen laboratory experiments in three parts. Each experiment page records the aim, task, theory, algorithm, inputs, implementation evidence, observations, security analysis and review questions.</p>
-<div class="callout"><strong>How to read the evidence label</strong><br>GENUINE — locally executed real code or tool; transcript preserved. PARTIAL — genuine portion plus an explicitly documented gap; illustrative material is separated. ILLUSTRATIVE — explicitly labelled simulation or expectation; not output from the named tool.</div>
-
-
-
-<p><strong>Keep going</strong></p>
-<a href="evidence-verification.html">Open Evidence &amp; Verification</a><br>
-<a href="cipher-workbench.html">Try the Cipher Workbench</a><br>
-</p>
-<div class="sitefoot">CNS Lab Dossier · Nikhil Vijapur · <a href="journal/dist/CNS-Lab-Dossier-Nikhil-Vijapur-02FE24BCS043.pdf">Journal PDF</a></div>
-</body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Experiments · CNS Lab Dossier</title><style>body{font:16px/1.65 Georgia,serif;background:#f7f4ec;color:#171717;margin:0;padding:20px;max-width:1120px;margin:auto}h1{font-size:clamp(38px,6vw,64px);line-height:1.05;letter-spacing:-.04em;font-weight:400;margin:24px 0}h2{font-weight:400;color:#0f6b66}.sitebar{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:16px;margin:-20px -20px 28px;padding:15px 22px;background:#171916;color:#f3eee4;border-bottom:3px solid #c8452d;font:11px Arial,sans-serif;letter-spacing:.08em}.sitebar>a,.sitebar nav a{color:#f3eee4;text-decoration:none}.sitebar nav{display:flex;gap:16px;flex-wrap:wrap}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0 32px}.exp{display:flex;align-items:center;gap:17px;text-decoration:none;padding:17px 0;border-top:1px solid #d8d0c2;color:#171717}.num{font:11px Arial;color:#c8452d;width:24px}.exp b{font-size:18px;font-weight:400}.exp small{display:block;font:12px Arial;color:#6e7069;margin-top:3px}.arrow{margin-left:auto;color:#0f6b66}@media(max-width:650px){.grid{grid-template-columns:1fr}.sitebar{align-items:flex-start;flex-direction:column}.sitebar nav{gap:10px}}</style></head><body><div class="sitebar"><a href="index.html">CNS LAB DOSSIER</a><nav><a href="index.html">Home</a><a href="experiments.html">Experiments</a><a href="evidence-verification.html">Evidence</a><a href="cipher-workbench.html">Workbench</a><a href="about.html">About</a></nav></div><p style="font:11px Arial;letter-spacing:.16em;color:#c8452d;text-transform:uppercase">Laboratory index / 01—16</p><h1>Sixteen experiments.<br>One connected discipline.</h1><p>Explore the complete sequence of Cryptography and Network Security laboratory work, from classical cipher systems to identity and authorization protocols. Each page records its purpose, method, implementation notes, observations and security implications.</p><div class="grid"><a class="exp" href="01-playfair-cipher.html"><span class="num">01</span><span><b>Playfair Cipher</b><small>Classical digraph substitution</small></span><span class="arrow">↗</span></a>
+<a class="exp" href="02-hill-cipher.html"><span class="num">02</span><span><b>Hill Cipher</b><small>Matrix-based polygraphic encryption</small></span><span class="arrow">↗</span></a>
+<a class="exp" href="03-caesar-cipher.html"><span class="num">03</span><span><b>Caesar Cipher</b><small>Shift substitution and brute-force analysis</small></span><span class="arrow">↗</span></a>
+<a class="exp" href="04-monoalphabetic-substitution-cipher.html"><span class="num">04</span><span><b>Monoalphabetic Substitution</b><small>Substitution and frequency analysis</small></span><span class="arrow">↗</span></a>
+<a class="exp" href="05-des-data-encryption-standard.html"><span class="num">05</span><span><b>DES</b><small>Legacy symmetric block cipher</small></span><span class="arrow">↗</span></a>
+<a class="exp" href="06-aes-advanced-encryption-standard.html"><span class="num">06</span><span><b>AES</b><small>Modern symmetric block encryption</small></span><span class="arrow">↗</span></a>
+<a class="exp" href="07-rsa-algorithm.html"><span class="num">07</span><span><b>RSA Algorithm</b><small>Public-key encryption and signatures</small></span><span class="arrow">↗</span></a>
+<a class="exp" href="08-rc4-stream-cipher.html"><span class="num">08</span><span><b>RC4 Stream Cipher</b><small>Stream cipher and keystream</small></span><span class="arrow">↗</span></a>
+<a class="exp" href="09-sha-sha-256.html"><span class="num">09</span><span><b>SHA-256</b><small>Message digest and integrity</small></span><span class="arrow">↗</span></a>
+<a class="exp" href="10-diffiehellman-key-exchange.html"><span class="num">10</span><span><b>Diffie–Hellman</b><small>Key agreement</small></span><span class="arrow">↗</span></a>
+<a class="exp" href="11-tls-handshake-analysis-using-wireshark.html"><span class="num">11</span><span><b>TLS</b><small>Secure transport and protocol analysis</small></span><span class="arrow">↗</span></a>
+<a class="exp" href="12-pki-certificate-generation-and-chain-of-trust-verification.html"><span class="num">12</span><span><b>PKI</b><small>Certificates and trust chains</small></span><span class="arrow">↗</span></a>
+<a class="exp" href="13-windows-firewall-configuration-and-network-traffic-filtering.html"><span class="num">13</span><span><b>Windows Firewall</b><small>Packet filtering and rule behaviour</small></span><span class="arrow">↗</span></a>
+<a class="exp" href="14-network-intrusion-detection-using-snort-rules.html"><span class="num">14</span><span><b>Intrusion Detection</b><small>Detection concepts and rule analysis</small></span><span class="arrow">↗</span></a>
+<a class="exp" href="15-jwt-based-authentication.html"><span class="num">15</span><span><b>JWT Authentication</b><small>Token-based authentication</small></span><span class="arrow">↗</span></a>
+<a class="exp" href="16-oauth-20-authorization-code-flow-with-pkce.html"><span class="num">16</span><span><b>OAuth 2.0 + PKCE</b><small>Authorization Code Flow</small></span><span class="arrow">↗</span></a></div><p style="margin-top:42px;border-top:1px solid #d8d0c2;padding-top:20px"><a style="color:#c8452d" href="evidence-verification.html">Evidence &amp; Verification →</a>　<a style="color:#c8452d" href="journal/dist/CNS-Lab-Dossier-Nikhil-Vijapur-02FE24BCS043.pdf">Open journal PDF →</a></p></body></html>
