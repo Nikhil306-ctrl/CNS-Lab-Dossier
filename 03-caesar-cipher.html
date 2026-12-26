@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
+<style>.sitebar{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:16px;margin:-20px -20px 28px;padding:15px 22px;background:#171916;color:#f3eee4;border-bottom:3px solid #c8452d;font:11px Arial,sans-serif;letter-spacing:.08em}.sitebar>a{color:#f3eee4;text-decoration:none;font-weight:bold}.sitebar nav{display:flex;gap:16px;flex-wrap:wrap}.sitebar nav a{color:#e7dfd2;text-decoration:none}.sitebar nav a:hover{color:#f08a70}body{max-width:1120px;margin:auto;padding:20px!important}img{max-width:100%;height:auto}table{display:block;overflow-x:auto}iframe{max-width:100%}.grid3{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}@media(max-width:600px){.sitebar{align-items:flex-start;flex-direction:column;margin:-20px -16px 24px;padding:14px 16px}.sitebar nav{gap:12px}.grid3{grid-template-columns:1fr}h1{font-size:2rem!important}}.sitefoot{margin-top:48px;padding:20px 0;border-top:1px solid #d8d0c2;font:11px Arial,sans-serif;color:#6e7069}.sitefoot a{color:#c8452d}</style>
 <meta charset="utf-8">
 <title>03 · Caesar Cipher</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -37,31 +38,21 @@ th {background:#171717; color:#F7F4EC;}
 </style>
 </head>
 <body>
+<div class="sitebar"><a href="index.html">CNS LAB DOSSIER</a><nav><a href="index.html">Home</a><a href="experiments.html">Experiments</a><a href="evidence-verification.html">Evidence</a><a href="cipher-workbench.html">Workbench</a><a href="about.html">About</a></nav></div>
 <h1>03 · Caesar Cipher</h1>
 <p class="vermilion"><em>Experiment 03 · Part I · Cryptographic Algorithms</em> Caesar Cipher</p>
 <div class="callout"><strong>Evidence status · Genuine</strong><br>Genuine execution; shift +7 and brute-force recovery at k=07 verified.</div>
 <p>Implement the Caesar cipher with encryption, decryption and a brute-force key search.</p>
 <p>Write a program that shifts each alphabetic character by a fixed key modulo 26, preserves case and non-alphabetic characters, decrypts the ciphertext, and demonstrates why brute force is trivial for a 25-key cipher.</p>
 <p>The Caesar cipher is a monoalphabetic substitution in which each letter is replaced by the letter k positions later in the alphabet, wrapping modulo 26. It is a special case of a shift cipher with only 25 useful keys, so it provides no meaningful confidentiality against an attacker who can try all keys.</p>
-<!-- unknown block type: list -->
-<table>
-<tr><th>Parameter</th><th>Value</th></tr>
-<tr><td>cells</td></tr>
-<tr><td>cells</td></tr>
-</table>
-<table>
-<tr><th>Field</th><th>Record</th></tr>
-<tr><td>cells</td></tr>
-<tr><td>cells</td></tr>
-<tr><td>cells</td></tr>
-<tr><td>cells</td></tr>
-<tr><td>cells</td></tr>
-<tr><td>cells</td></tr>
-</table>
+
+
+
 <p>The ciphertext preserves spaces, punctuation and digits while shifting letters. The brute-force output includes the original plaintext at key 7, showing that the entire key space can be exhausted instantly.</p>
 <p>The Caesar cipher has only 25 keys and preserves letter frequencies, so it falls to brute force or frequency analysis. It is suitable only for teaching or obfuscation, never for protecting sensitive data.</p>
 <p>The Caesar cipher was implemented and verified. Encryption, decryption and brute-force recovery all behaved as expected.</p>
-<!-- unknown block type: list -->
-<!-- unknown block type: list -->
-<a href="02 · Hill" class="vermilion">← 02 · Hill</a> <a href="04 · Monoalphabetic" class="vermilion">04 · Monoalphabetic →</a>
+
+
+<a href="02-hill-cipher.html" class="vermilion">← 02 · Hill</a> <a href="04-monoalphabetic-substitution-cipher.html" class="vermilion">04 · Monoalphabetic →</a>
+<div class="sitefoot">CNS Lab Dossier · Nikhil Vijapur · <a href="journal/dist/CNS-Lab-Dossier-Nikhil-Vijapur-02FE24BCS043.pdf">Journal PDF</a></div>
 </body></html>
