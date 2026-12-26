@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
+<style>.sitebar{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:16px;margin:-20px -20px 28px;padding:15px 22px;background:#171916;color:#f3eee4;border-bottom:3px solid #c8452d;font:11px Arial,sans-serif;letter-spacing:.08em}.sitebar>a{color:#f3eee4;text-decoration:none;font-weight:bold}.sitebar nav{display:flex;gap:16px;flex-wrap:wrap}.sitebar nav a{color:#e7dfd2;text-decoration:none}.sitebar nav a:hover{color:#f08a70}body{max-width:1120px;margin:auto;padding:20px!important}img{max-width:100%;height:auto}table{display:block;overflow-x:auto}iframe{max-width:100%}.grid3{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}@media(max-width:600px){.sitebar{align-items:flex-start;flex-direction:column;margin:-20px -16px 24px;padding:14px 16px}.sitebar nav{gap:12px}.grid3{grid-template-columns:1fr}h1{font-size:2rem!important}}.sitefoot{margin-top:48px;padding:20px 0;border-top:1px solid #d8d0c2;font:11px Arial,sans-serif;color:#6e7069}.sitefoot a{color:#c8452d}</style>
 <meta charset="utf-8">
 <title>05 · DES (Data Encryption Standard)</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -37,31 +38,21 @@ th {background:#171717; color:#F7F4EC;}
 </style>
 </head>
 <body>
+<div class="sitebar"><a href="index.html">CNS LAB DOSSIER</a><nav><a href="index.html">Home</a><a href="experiments.html">Experiments</a><a href="evidence-verification.html">Evidence</a><a href="cipher-workbench.html">Workbench</a><a href="about.html">About</a></nav></div>
 <h1>05 · DES (Data Encryption Standard)</h1>
 <p class="vermilion"><em>Experiment 05 · Part I · Cryptographic Algorithms</em> DES (Data Encryption Standard)</p>
 <div class="callout"><strong>Evidence status · Genuine</strong><br>Genuine execution; FIPS vector 133457799BBCDFF1 -&gt; 85E813540F0AB405 verified.</div>
 <p>Implement the DES block cipher (FIPS 46-3) in pure Python and verify it against a standard test vector.</p>
 <p>Write a program that implements the DES initial permutation, 16-round Feistel network, key schedule, S-box substitution, P permutation and final permutation, then encrypts and decrypts a 64-bit block and checks the result against the FIPS test vector.</p>
 <p>DES is a symmetric block cipher with a 64-bit block and a 56-bit effective key. It applies an initial permutation, 16 Feistel rounds using expansion, XOR with round subkeys, S-box substitution and a P permutation, and a final permutation. The key schedule derives 16 48-bit subkeys from the 56-bit key. DES is now deprecated because its key space is too small, but it remains a canonical Feistel design.</p>
-<!-- unknown block type: list -->
-<table>
-<tr><th>Parameter</th><th>Value</th></tr>
-<tr><td>cells</td></tr>
-<tr><td>cells</td></tr>
-</table>
-<table>
-<tr><th>Field</th><th>Record</th></tr>
-<tr><td>cells</td></tr>
-<tr><td>cells</td></tr>
-<tr><td>cells</td></tr>
-<tr><td>cells</td></tr>
-<tr><td>cells</td></tr>
-<tr><td>cells</td></tr>
-</table>
+
+
+
 <p>The implementation produces the FIPS 46-3 test ciphertext 85E813540F0AB405 for the standard key/plaintext pair, and decryption recovers 0123456789ABCDEF. This confirms the permutation tables, S-boxes and key schedule.</p>
 <p>DES&#x27;s 56-bit key is vulnerable to exhaustive search with modern hardware, and the cipher is deprecated. Its Feistel structure, S-box design and key schedule remain important study material and influenced later ciphers. Modern systems use AES; Triple DES (3DES/TDEA) is also deprecated for new encryption and should not be chosen for new designs, so legacy deployments should migrate to AES rather than adopt 3DES.</p>
 <p>DES was implemented from the FIPS specification and verified against the standard test vector. Encryption and decryption both match the expected result.</p>
-<!-- unknown block type: list -->
-<!-- unknown block type: list -->
-<a href="04 · Monoalphabetic" class="vermilion">← 04 · Monoalphabetic</a> <a href="06 · AES" class="vermilion">06 · AES →</a>
+
+
+<a href="04-monoalphabetic-substitution-cipher.html" class="vermilion">← 04 · Monoalphabetic</a> <a href="06-aes-advanced-encryption-standard.html" class="vermilion">06 · AES →</a>
+<div class="sitefoot">CNS Lab Dossier · Nikhil Vijapur · <a href="journal/dist/CNS-Lab-Dossier-Nikhil-Vijapur-02FE24BCS043.pdf">Journal PDF</a></div>
 </body></html>
