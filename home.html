@@ -1,62 +1,29 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<title>Home</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f3eee4"><meta name="description" content="CNS Lab Dossier — a 16-experiment Cryptography and Network Security portfolio by Nikhil Vijapur."><title>CNS Lab Dossier — Nikhil Vijapur</title>
 <style>
-/* -- warm paper base --------------------------------------------------- */
-body {font-family:Georgia,'Times New Roman',serif; background:#F7F4EC; color:#171717; margin:0; padding:20px; line-height:1.6;}
-h1, h2, h3 {font-weight:700; color:#171717; margin:1.5em 0 0.5em 0;}
-h1 {font-size:2.5rem;} h2 {font-size:1.8rem;} h3 {font-size:1.3rem;}
-a {color:#C8452D; text-decoration:underline;} a:hover {color:#B63A25;}
-/* -- vermilion accent ---------------------------------------------------- */
-.vermilion {color:#C8452D;}
-.vermilion-bg {background-color:#C8452D; color:#fff;}
-/* -- teal accent --------------------------------------------------------- */
-.teal {color:#0F6B66;}
-.teal-bg {background-color:#0F6B66; color:#fff;}
-/* -- code panels --------------------------------------------------------- */
-code {background:#14181D; color:#F7F4EC; padding:2px 4px; border-radius:3px; font-family:Consolas,'Courier New',monospace;}
-pre {background:#14181D; color:#F7F4EC; padding:1em; border-radius:3px; overflow:auto; font-family:Consolas,'Courier New',monospace;}
-/* -- callout styles ------------------------------------------------------- */
-.callout {border-left:4px solid #0F6B66; background:#F7F4EC; padding:1em 1em 1em 1.5em; margin:1em 0;}
-.callout .teal {color:#0F6B66;}
-
-/* -- three‑card grid ----------------------------------------------------- */
-.grid3 {display:grid; grid-template-columns:1fr 1fr 1fr; gap:1em; margin:1em 0;}
-.grid3 > div {background:#F7F4EC; border:1px solid #D8D1C4; padding:0.8em; border-radius:4px;}
-
-/* -- table basics -------------------------------------------------------- */
-table {border-collapse:collapse; width:100%; margin:1em 0;}
-th, td {border:1px solid #D8D1C4; padding:0.5em 0.75em; text-align:left;}
-th {background:#171717; color:#F7F4EC;}
-
-/* -- embedded iframes (cipher / atlas) ----------------------------------- */
-.embed-iframe {width:100%; aspect-ratio:16/9; border:none; margin:1em 0;}
-</style>
-</head>
-<body>
-<h1>Home</h1>
-<img src="portfolio/assets/cover-banner.png" alt="CNS Lab Dossier — Cryptography and Network Security laboratory portfolio" style="max-width:100%; height:auto; margin:1em 0;">
-<p class="vermilion"><em>Cryptography &amp; Network Security · 25ECSC304 · Academic Year 2026–27</em></p>
-<p>Sixteen experiments, from classical ciphers to modern authentication.</p>
-<div class="grid3">
-<div><strong>16</strong> — experiments in three parts</div>
-<div><strong>13</strong> — genuine evidence items</div>
-<div><strong>2 + 1</strong> — partial + illustrative items</div>
-<div><strong>16 / 16</strong> — experiment verification gates passed</div>
-</div>
-<div class="callout"><strong>Evidence first.</strong><br>This is not a collection of claims. Each experiment states exactly what was executed, what was verified, and where the evidence lives. Where a tool was unavailable, the gap is named and any illustrative material is labelled separately.</div>
-<div class="grid3">
-<div><strong>Part I · Experiments 01–10</strong>: Cryptographic Algorithms<br>Classical ciphers, symmetric and asymmetric cryptography, hashing and key exchange.</div>
-<div><strong>Part II · Experiments 11–14</strong>: Network Security and Protocol Analysis<br>TLS, public key infrastructure, firewall filtering and intrusion detection.</div>
-<div><strong>Part III · Experiments 15–16</strong>: Authentication and Authorization<br>JWT-based authentication and OAuth 2.0 Authorization Code Flow with PKCE.</div>
-</div>
-<p><strong>Continue exploring</strong></p>
-<a href="experiments">Explore the experiments</a><br>
-<a href="evidence">See the evidence</a><br>
-<a href="workbench">Try the Cipher Workbench</a><br>
-</p>
-<p><strong>Scope and integrity</strong><br>Original implementations and analysis by Nikhil Vijapur, 5th Semester B.E. Computer Science and Engineering, KLE Technological University. External specifications and references are acknowledged in the journal. No student code, prose or screenshots are reproduced. Contact details are intentionally omitted from this public portfolio.</p>
-</body></html>
+:root{--paper:#f3eee4;--ink:#171916;--muted:#6e7069;--red:#c8452d;--teal:#0f6b66;--line:#d8d0c2;--panel:#eae3d7}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Georgia,"Times New Roman",serif}a{color:inherit}.wrap{width:min(1120px,calc(100% - 48px));margin:auto}.top{border-bottom:1px solid var(--line);padding:17px 0}.topin{display:flex;justify-content:space-between;align-items:center;gap:20px}.brand{font:700 13px/1.2 Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;text-decoration:none}.brand em{color:var(--red);font-style:normal}.nav{display:flex;gap:22px;font:12px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}.nav a{text-decoration:none;color:var(--muted)}.nav a:hover{color:var(--red)}.hero{padding:76px 0 64px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1.4fr .6fr;gap:50px;align-items:end}.eyebrow{font:11px Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--red);font-weight:bold}.hero h1{font-size:clamp(54px,8vw,104px);line-height:.91;letter-spacing:-.065em;font-weight:400;margin:24px 0}.hero h1 span{font-style:italic;color:var(--teal)}.lede{font-size:19px;max-width:620px;color:#484a44}.meta{border-left:2px solid var(--red);padding:4px 0 4px 20px;font:12px/1.9 Arial,sans-serif;color:var(--muted)}.meta b{display:block;color:var(--ink);font-size:13px}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}.btn{display:inline-block;padding:13px 18px;background:var(--ink);color:var(--paper);text-decoration:none;font:12px Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase}.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}.stats{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}.stat{padding:23px 18px 23px 0;border-right:1px solid var(--line)}.stat:not(:first-child){padding-left:22px}.stat:last-child{border:0}.stat strong{display:block;font-size:30px;font-weight:400;letter-spacing:-.04em}.stat small{font:10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}section{padding:64px 0;border-bottom:1px solid var(--line)}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:28px}.sectionhead h2{font-size:42px;line-height:1;margin:10px 0 0;letter-spacing:-.05em;font-weight:400}.sectionhead p{max-width:380px;color:var(--muted);font-size:14px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0 34px}.exp{display:flex;align-items:center;gap:17px;text-decoration:none;padding:17px 0;border-top:1px solid var(--line);min-width:0}.exp:hover b{color:var(--red)}.num{font:11px Arial,sans-serif;color:var(--red);width:24px;flex:none}.exp b{display:block;font-size:19px;font-weight:400}.exp small{display:block;font:12px Arial,sans-serif;color:var(--muted);margin-top:3px}.arrow{margin-left:auto;color:var(--teal);font:18px Arial}.parts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.part{background:var(--panel);padding:22px;min-height:160px}.part .tag{font:10px Arial,sans-serif;letter-spacing:.15em;color:var(--red)}.part h3{font-size:22px;font-weight:400;margin:12px 0 7px}.part p{font-size:13px;color:var(--muted);margin:0}.integrity{display:grid;grid-template-columns:1fr 1fr;gap:34px}.note{border-left:3px solid var(--teal);padding:4px 0 4px 18px}.note p{font-size:14px;color:var(--muted);margin:8px 0}.tools{display:grid;grid-template-columns:1fr 1fr;gap:14px}.tool{padding:25px;border:1px solid var(--line);text-decoration:none}.tool:hover{border-color:var(--teal)}.tool .tag{font:10px Arial,sans-serif;color:var(--teal);letter-spacing:.14em;text-transform:uppercase}.tool h3{font-size:25px;font-weight:400;margin:12px 0 6px}.tool p{font-size:13px;color:var(--muted);margin:0}.footer{padding:26px 0 40px;display:flex;justify-content:space-between;gap:20px;font:11px Arial,sans-serif;color:var(--muted)}@media(max-width:700px){.wrap{width:min(100% - 32px,560px)}.nav{gap:12px;font-size:10px}.hero{padding:52px 0 42px;grid-template-columns:1fr;gap:22px}.hero h1{font-size:62px}.stats{grid-template-columns:repeat(2,1fr)}.stat:nth-child(2){border-right:0}.stat:nth-child(3){padding-left:0;border-top:1px solid var(--line)}.stat:nth-child(4){border-top:1px solid var(--line)}section{padding:45px 0}.sectionhead{display:block}.sectionhead h2{font-size:36px}.grid,.parts,.integrity,.tools{grid-template-columns:1fr}.footer{display:block}.footer span{display:block;margin-top:8px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header class="top"><div class="wrap topin"><a class="brand" href="index.html"><em>CC</em> / CNS LAB DOSSIER</a><nav class="nav"><a href="#experiments">Experiments</a><a href="#evidence">Evidence</a><a href="#tools">Workbench</a><a href="about.html">About</a></nav></div></header>
+<main><div class="wrap"><div class="hero"><div><div class="eyebrow">Cryptography &amp; Network Security · 25ECSC304</div><h1>Trust is<br><span>verified.</span></h1><p class="lede">A laboratory dossier tracing sixteen experiments—from classical cipher mechanics to modern authentication—with implementation notes, test evidence and clearly stated execution boundaries.</p><div class="actions"><a class="btn" href="#experiments">Explore the dossier ↘</a><a class="btn alt" href="journal/dist/CNS-Lab-Dossier-Nikhil-Vijapur-02FE24BCS043.pdf">Read the journal PDF</a></div></div><aside class="meta"><b>Nikhil Vijapur</b> B.E. Computer Science &amp; Engineering<br>KLE Technological University<br>Dr. M. S. Sheshagiri Campus, Belagavi<br>Academic Year 2026–27</aside></div>
+<div class="stats"><div class="stat"><strong>16</strong><small>Laboratory experiments</small></div><div class="stat"><strong>03</strong><small>Technical parts</small></div><div class="stat"><strong>16/16</strong><small>Verification gates passed</small></div><div class="stat"><strong>75</strong><small>Journal pages</small></div></div>
+<section><div class="sectionhead"><div><div class="eyebrow">01 / Structure</div><h2>Three parts.<br>One discipline.</h2></div><p>Move from foundational cryptographic transformations to network security controls and identity protocols. Each section builds on the ideas before it.</p></div><div class="parts"><article class="part"><div class="tag">PART I · 01—10</div><h3>Cryptographic Algorithms</h3><p>Classical substitution and transposition, symmetric encryption, public-key methods, hashing and key agreement.</p></article><article class="part"><div class="tag">PART II · 11—14</div><h3>Network Security</h3><p>TLS, certificate trust, firewall filtering and intrusion-detection concepts.</p></article><article class="part"><div class="tag">PART III · 15—16</div><h3>Identity &amp; Access</h3><p>JWT-based authentication and OAuth 2.0 Authorization Code Flow with PKCE.</p></article></div></section>
+<section id="experiments"><div class="sectionhead"><div><div class="eyebrow">02 / Laboratory index</div><h2>Sixteen experiments.</h2></div><p>Open an experiment for its aim, method, implementation discussion, observations, security analysis and review material.</p></div><div class="grid"><a class="exp" href="01-playfair-cipher.html"><span class="num">01</span><span><b>Playfair Cipher</b><small>Classical digraph substitution</small></span><span class="arrow">↗</span></a>
+<a class="exp" href="02-hill-cipher.html"><span class="num">02</span><span><b>Hill Cipher</b><small>Matrix-based polygraphic encryption</small></span><span class="arrow">↗</span></a>
+<a class="exp" href="03-caesar-cipher.html"><span class="num">03</span><span><b>Caesar Cipher</b><small>Shift substitution and brute-force analysis</small></span><span class="arrow">↗</span></a>
+<a class="exp" href="04-monoalphabetic-substitution-cipher.html"><span class="num">04</span><span><b>Monoalphabetic Substitution</b><small>Polyalphabetic substitution</small></span><span class="arrow">↗</span></a>
+<a class="exp" href="05-des-data-encryption-standard.html"><span class="num">05</span><span><b>DES</b><small>Transposition and rearrangement</small></span><span class="arrow">↗</span></a>
+<a class="exp" href="06-aes-advanced-encryption-standard.html"><span class="num">06</span><span><b>RC4</b><small>Stream cipher and keystream</small></span><span class="arrow">↗</span></a>
+<a class="exp" href="07-rsa-algorithm.html"><span class="num">07</span><span><b>AES</b><small>Modern symmetric encryption</small></span><span class="arrow">↗</span></a>
+<a class="exp" href="08-rc4-stream-cipher.html"><span class="num">08</span><span><b>RSA</b><small>Public-key encryption and signatures</small></span><span class="arrow">↗</span></a>
+<a class="exp" href="09-sha-sha-256.html"><span class="num">09</span><span><b>SHA-256</b><small>Message digest and integrity</small></span><span class="arrow">↗</span></a>
+<a class="exp" href="10-diffiehellman-key-exchange.html"><span class="num">10</span><span><b>Diffie–Hellman</b><small>Key agreement</small></span><span class="arrow">↗</span></a>
+<a class="exp" href="11-tls-handshake-analysis-using-wireshark.html"><span class="num">11</span><span><b>TLS</b><small>Secure transport and protocol analysis</small></span><span class="arrow">↗</span></a>
+<a class="exp" href="12-pki-certificate-generation-and-chain-of-trust-verification.html"><span class="num">12</span><span><b>PKI</b><small>Certificates and trust chains</small></span><span class="arrow">↗</span></a>
+<a class="exp" href="13-windows-firewall-configuration-and-network-traffic-filtering.html"><span class="num">13</span><span><b>Firewall</b><small>Packet filtering and rule behaviour</small></span><span class="arrow">↗</span></a>
+<a class="exp" href="14-network-intrusion-detection-using-snort-rules.html"><span class="num">14</span><span><b>Intrusion Detection</b><small>Detection concepts and rule analysis</small></span><span class="arrow">↗</span></a>
+<a class="exp" href="15-jwt-based-authentication.html"><span class="num">15</span><span><b>JWT Authentication</b><small>Token-based authentication</small></span><span class="arrow">↗</span></a>
+<a class="exp" href="16-oauth-20-authorization-code-flow-with-pkce.html"><span class="num">16</span><span><b>OAuth 2.0 + PKCE</b><small>Authorization Code Flow</small></span><span class="arrow">↗</span></a></div></section>
+<section id="evidence"><div class="sectionhead"><div><div class="eyebrow">03 / Evidence standard</div><h2>Claims have boundaries.</h2></div><p>Execution status is stated plainly. A partial run is not presented as a complete tool demonstration; an illustrative simulation is never labelled as a real capture.</p></div><div class="integrity"><div class="note"><b>Genuine execution</b><p>Code or tools were run locally and checked against expected vectors, round-trips or negative cases.</p></div><div class="note"><b>Partial execution</b><p>The completed portion is documented alongside the environmental or permission boundary that prevented the remaining step.</p></div><div class="note"><b>Illustrative material</b><p>Simulated or explanatory output is identified as illustrative—not represented as output from a tool that was not run.</p></div><div class="note"><b>Verification</b><p>The journal's experiment verification suite recorded 16 of 16 gates passing. Consult the Evidence Atlas for the experiment-level index and boundary notes.</p></div></div><div class="actions"><a class="btn alt" href="evidence-verification.html">Open Evidence &amp; Verification ↗</a></div></section>
+<section id="tools"><div class="sectionhead"><div><div class="eyebrow">04 / Interactive supplements</div><h2>Explore the mechanics.</h2></div><p>Two focused browser tools complement the written journal. They are supplements to the experiments, not substitutes for their evidence.</p></div><div class="tools"><a class="tool" href="cipher-workbench.html"><div class="tag">Interactive · Part I</div><h3>Cipher Workbench ↗</h3><p>Experiment with classical cipher inputs and inspect the transformations.</p></a><a class="tool" href="embeds/evidence-atlas.html"><div class="tag">Interactive · Evidence</div><h3>Evidence Atlas ↗</h3><p>Filter the experiment evidence index and review execution boundaries.</p></a></div></section>
+<section><div class="sectionhead"><div><div class="eyebrow">05 / Primary record</div><h2>The laboratory journal.</h2></div><p>The accompanying A4 journal contains the full experiment write-ups, references, observations and recorded execution details.</p></div><a class="btn" href="journal/dist/CNS-Lab-Dossier-Nikhil-Vijapur-02FE24BCS043.pdf">Open the 75-page journal PDF ↗</a></section>
+</div></main><footer class="wrap footer"><div>© 2026 · Nikhil Vijapur · CNS Lab Dossier</div><span>Cryptography &amp; Network Security · 25ECSC304</span></footer></body></html>
